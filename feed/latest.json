@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "last_run": null,
+  "last_changed": null,
+  "next_expected": null,
+  "counts": {
+    "current": 0,
+    "retired": 0,
+    "by_verdict": {
+      "adopt": 0,
+      "test": 0,
+      "watch": 0,
+      "ignore": 0
+    },
+    "tests_in_progress": 0
+  }
+}
