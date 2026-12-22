@@ -1,0 +1,13 @@
+# Source watchlist
+# Starting points for the weekly scout. Add a source by pull request.
+arxiv:
+  - https://arxiv.org/list/cs.SE/recent
+  - https://arxiv.org/list/cs.AI/recent
+leaderboards:
+  - https://www.swebench.com/
+independent_evaluators:
+  - https://metr.org/research/
+engineering_blogs:
+  - "disclosed-methodology engineering blogs: add entries as they qualify"
+open_source_harnesses:
+  - "major open-source agent harness repositories: add entries as they qualify"

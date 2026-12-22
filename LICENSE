@@ -1,0 +1,9 @@
+Content in this repository (text under findings/, briefs/, topics/, experiments/,
+reviews/, docs/, METHODOLOGY.md, DISCLAIMER.md, README.md and the feeds) is
+licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code under scripts/, tests/, skills/ and .github/ is licensed under the MIT
+licence in LICENSE-MIT.
+
+See DISCLAIMER.md, which applies in addition to both licences.

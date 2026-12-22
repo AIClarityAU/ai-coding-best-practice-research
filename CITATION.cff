@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "AI coding best practice research"
+type: dataset
+authors:
+  - name: "AIClarityAU"
+repository-code: "https://github.com/AIClarityAU/ai-coding-best-practice-research"
+license: CC-BY-4.0
+abstract: "Evidence-ranked weekly review of AI coding agents and agentic software development, with sources, quotes and retirement trail."

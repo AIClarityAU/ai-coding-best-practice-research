@@ -1,0 +1,65 @@
+name: Challenge a finding
+description: Say what a finding gets wrong, with the source. Anyone may use this, including organisations discussed here.
+title: "Challenge F-NNNN: "
+labels: ["challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A challenge is reviewed by a person. If it is right, the finding is corrected or retired and the change is recorded in log/corrections.md. See METHODOLOGY.md section 10 and DISCLAIMER.md.
+  - type: input
+    id: finding
+    attributes:
+      label: Finding id
+      description: For example F-0042
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Accuracy (a number, baseline, sample size or description does not match the source)
+        - Evidence level or verdict
+        - Balance (a vendor, model or tool treated more or less favourably than the evidence supports)
+        - Out of date (newer evidence, failed replication, tool abandoned)
+        - Missing evidence (including null or negative results)
+        - Infringes my rights, or unfair
+        - Right of reply
+    validations:
+      required: true
+  - type: textarea
+    id: page-says
+    attributes:
+      label: What the page says
+      description: Quote the sentence on the finding page.
+    validations:
+      required: true
+  - type: textarea
+    id: source-says
+    attributes:
+      label: What the source says
+      description: A verbatim quote and a direct link. Say where in the source it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change you recommend
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Are you affiliated with a product or organisation the finding discusses?
+      options:
+        - "No"
+        - "Yes (say which below)"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Affiliation details or a short reply to link from the finding
+    validations:
+      required: false

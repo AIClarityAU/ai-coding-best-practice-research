@@ -1,0 +1,23 @@
+version: 1
+entity_types: [technique, tool, benchmark, study, model, vendor]
+relations:
+  - supersedes
+  - contradicts
+  - replicates
+  - evaluated-on
+  - compared-with
+decision_points:
+  - project-start
+  - major-refactor
+  - ci-setup
+  - review-process
+  - harness-config
+  - test-strategy
+topics:
+  - planning
+  - context
+  - orchestration
+  - verification
+  - review
+  - evals
+  - tools
