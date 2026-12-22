@@ -1,0 +1,1 @@
+Example source text. The technique reduced failed builds from 20% to 12% across 40 tasks. End.
