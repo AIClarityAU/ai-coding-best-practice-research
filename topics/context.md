@@ -2,8 +2,7 @@
 
 # Topic: context
 
-No findings in this topic yet.
-
+- [F-0002](../findings/F-0002-context-files-agents-md.md) (test, E2): One study found repository context files did not generally raise agent task success and raised cost; instructions in them were followed, repository overviews did not help.
 
 ---
 

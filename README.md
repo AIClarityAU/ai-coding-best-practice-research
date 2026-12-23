@@ -4,11 +4,35 @@
 
 > Evidence-ranked weekly review of AI coding agents and agentic software development: spec-driven development, context engineering, multi-agent orchestration, verification loops, code review and evals. What to adopt, test, watch or ignore, with baselines, sample sizes, null results and direct sources.
 
-Updated weekly. Last run: none yet. Read [METHODOLOGY.md](METHODOLOGY.md) for how findings are ranked. Agents: see [FOR-AGENTS.md](FOR-AGENTS.md) and [llms.txt](llms.txt).
+Updated weekly. Last run: 2026-12-23. Read [METHODOLOGY.md](METHODOLOGY.md) for how findings are ranked. Agents: see [FOR-AGENTS.md](FOR-AGENTS.md) and [llms.txt](llms.txt).
 
 ## Current findings
 
-No findings are published yet. The baseline review is in preparation.
+| ID | Verdict | Finding | Evidence | Direction | Last verified | Marker |
+|---|---|---|---|---|---|---|
+| [F-0003](findings/F-0003-benchmark-scores-upper-bound.md) | adopt | Treat public coding-benchmark scores as an upper bound when choosing a tool | E3 | negative | 2026-12-23 |  |
+| [F-0006](findings/F-0006-security-check-agent-code.md) | adopt | Check agent-generated code for security separately from functional tests | E3 | negative | 2026-12-23 |  |
+| [F-0001](findings/F-0001-measure-ai-speedup-own-team.md) | test | Measure AI coding speed-ups on your own team instead of assuming them | E4 | negative | 2026-12-23 |  |
+| [F-0007](findings/F-0007-tests-first-for-agents.md) | test | Give the agent tests before it writes the code | E3 | positive | 2026-12-23 |  |
+| [F-0008](findings/F-0008-ai-code-review-coverage.md) | test | AI code review catches a minority of known defects; keep human review | E3 | negative | 2026-12-23 |  |
+| [F-0002](findings/F-0002-context-files-agents-md.md) | test | Repository context files (AGENTS.md style): keep them to non-standard instructions | E2 | null | 2026-12-23 |  |
+| [F-0004](findings/F-0004-multi-agent-failure-modes.md) | watch | Multi-agent setups: expect named failure modes, not automatic gains | E3 | negative | 2026-12-23 |  |
+| [F-0005](findings/F-0005-time-horizon-growth.md) | watch | The length of task agents can finish is growing; re-check task sizing periodically | E2 | positive | 2026-12-23 |  |
+
+```mermaid
+quadrantChart
+    title Evidence strength against practical value
+    x-axis Weaker evidence --> Stronger evidence
+    y-axis Lower practical value --> Higher practical value
+    F-0001: [0.8, 0.75]
+    F-0002: [0.4, 0.75]
+    F-0003: [0.6, 0.75]
+    F-0004: [0.6, 0.25]
+    F-0005: [0.4, 0.25]
+    F-0006: [0.6, 0.95]
+    F-0007: [0.6, 0.5]
+    F-0008: [0.6, 0.75]
+```
 
 ## More
 

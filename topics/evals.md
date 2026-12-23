@@ -2,8 +2,9 @@
 
 # Topic: evals
 
-No findings in this topic yet.
-
+- [F-0001](../findings/F-0001-measure-ai-speedup-own-team.md) (test, E4): In one randomised trial, experienced developers on mature repositories they knew well were slower with early-2025 AI tools, while believing they were faster.
+- [F-0003](../findings/F-0003-benchmark-scores-upper-bound.md) (adopt, E3): Four independent studies found that public coding-benchmark scores can be inflated by memorisation, weak tests and task defects; check a tool on your own tasks before relying on a score.
+- [F-0005](../findings/F-0005-time-horizon-growth.md) (watch, E2): An independent evaluator reports that the length of software task frontier models complete at 50% success has doubled about every seven months since 2019.
 
 ---
 

@@ -2,8 +2,8 @@
 
 # Topic: verification
 
-No findings in this topic yet.
-
+- [F-0006](../findings/F-0006-security-check-agent-code.md) (adopt, E3): Three independent studies found that agent-generated code that passes functional checks is often insecure, and one found security hints in the prompt did not fix it; add a separate security check.
+- [F-0007](../findings/F-0007-tests-first-for-agents.md) (test, E3): Two benchmark studies found that giving models test cases before generation raised correctness at function and class level; repository-scale agent work is not yet measured.
 
 ---
 
