@@ -14,6 +14,18 @@ jobs:
           fetch-depth: 0
       - name: Tests (failing fixtures, generator, skill helper)
         run: python3 -m unittest discover -s tests
+      - name: Write private denylist from secret
+        env:
+          AICR_DENYLIST_TERMS: ${{ secrets.AICR_DENYLIST_TERMS }}
+        run: |
+          set -eu
+          if [ -n "${AICR_DENYLIST_TERMS:-}" ]; then
+            f="$RUNNER_TEMP/aicr-denylist.txt"
+            printf '%s\n' "$AICR_DENYLIST_TERMS" > "$f"
+            echo "AICR_DENYLIST=$f" >> "$GITHUB_ENV"
+          else
+            echo "::warning::secret AICR_DENYLIST_TERMS is not set; private-term leak check skipped"
+          fi
       - name: Lint (push)
         if: github.event_name == 'push'
         run: python3 scripts/lint.py
