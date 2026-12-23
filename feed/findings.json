@@ -93,7 +93,7 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
-      "vendor_run": false,
+      "vendor_run": true,
       "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0004-multi-agent-failure-modes.md"
@@ -192,6 +192,499 @@
       "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0008-ai-code-review-coverage.md"
+    },
+    {
+      "id": "F-0009",
+      "title": "Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure",
+      "verdict": "watch",
+      "evidence_level": "E1",
+      "direction": "positive",
+      "takeaway": "Four vendor-run analyses report more merged pull requests per engineer after agent or assistant adoption; none is randomised and merged PRs do not measure quality.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is weighing a vendor's productivity figures when choosing or rolling out a coding agent.",
+      "not_when": "The team already measures its own throughput and quality before and after rollout.",
+      "prerequisites": [
+        "a baseline of the team's own merged-PR and defect rates"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": true,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0009-vendor-telemetry-merged-prs.md"
+    },
+    {
+      "id": "F-0010",
+      "title": "Agent-authored pull requests merge at different rates by agent and by task type",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "positive",
+      "takeaway": "Three mining studies of agent pull requests on GitHub found merge rates differ widely by agent and task: documentation and CI changes merge most, performance and bug fixes least, and each failed CI check lowers the odds.",
+      "decision_points": [
+        "review-process",
+        "ci-setup"
+      ],
+      "applies_when": "A team is choosing which kinds of tickets to hand to an autonomous coding agent first.",
+      "not_when": "Agent pull requests are already reviewed and merged under the same rules as human ones with tracked outcomes.",
+      "prerequisites": [
+        "CI that runs on agent pull requests"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0010-agent-pr-merge-rates.md"
+    },
+    {
+      "id": "F-0011",
+      "title": "After merge, agent code is not uniformly worse than human code; outcomes vary by agent and by review",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "null",
+      "takeaway": "Post-merge studies of agent pull requests found revert rates and later modification vary by agent, some agents doing better than humans, while projects that skip review on agent code carry more maintenance.",
+      "decision_points": [
+        "review-process"
+      ],
+      "applies_when": "A team is deciding whether agent pull requests may be merged with lighter review than human ones.",
+      "not_when": "All agent code already gets the same review as human code.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0011-agent-code-post-merge.md"
+    },
+    {
+      "id": "F-0012",
+      "title": "AI adoption raises review load: larger pull requests, longer reviews and more issues per PR",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "Engineering telemetry found high-AI-adoption teams merged more pull requests but review time rose 91% and PR size 154%; a vendor-run review analysis counted more issues in AI-authored PRs.",
+      "decision_points": [
+        "review-process"
+      ],
+      "applies_when": "A team is rolling out AI coding tools and review is done by a fixed number of people.",
+      "not_when": "Review capacity has already been measured and scaled with AI-assisted output.",
+      "prerequisites": [
+        "PR size and review-time metrics"
+      ],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0012-ai-adoption-review-load.md"
+    },
+    {
+      "id": "F-0013",
+      "title": "Randomised trials inside companies found throughput gains from AI code assistants, mostly for junior developers",
+      "verdict": "test",
+      "evidence_level": "E1",
+      "direction": "positive",
+      "takeaway": "Pooled field experiments at three companies found 26% more completed tasks with an AI assistant, larger for less experienced developers; a Google trial estimated 21% less time but not significant. Both are vendor-run.",
+      "decision_points": [
+        "project-start"
+      ],
+      "applies_when": "A team wants an expected size of effect before rolling out an AI code assistant, especially with many junior developers.",
+      "not_when": "The work is agentic multi-file changes on a mature codebase the developers know well; see F-0001.",
+      "prerequisites": [
+        "a way to count completed tasks per developer"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": true,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0013-field-experiments-assistants.md"
+    },
+    {
+      "id": "F-0014",
+      "title": "AI assistance while learning a new library lowered later quiz scores without saving significant time",
+      "verdict": "test",
+      "evidence_level": "E1",
+      "direction": "negative",
+      "takeaway": "In a randomised trial with 52 developers learning an unfamiliar library, the AI-assisted group scored 17% lower on a later quiz and was not significantly faster; heavy delegation scored lowest. Vendor-run.",
+      "decision_points": [
+        "project-start",
+        "test-strategy"
+      ],
+      "applies_when": "Developers are learning a new library, language or codebase with an AI assistant available.",
+      "not_when": "The developer already knows the technology and the goal is output, not learning.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": true,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0014-ai-assistance-skill-formation.md"
+    },
+    {
+      "id": "F-0015",
+      "title": "Developers use AI tools widely but many distrust their accuracy",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "Large 2025 surveys report near-universal AI use alongside low trust: more developers distrust AI accuracy than trust it, and almost-right answers are the top frustration. Self-reported.",
+      "decision_points": [
+        "review-process"
+      ],
+      "applies_when": "A team is planning time for verifying AI output, or setting expectations for an AI rollout.",
+      "not_when": "The team has its own measured data on AI output quality.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0015-developer-surveys-trust.md"
+    },
+    {
+      "id": "F-0016",
+      "title": "After adopting coding agents, warnings and code complexity rise while velocity gains fade",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "Two difference-in-differences studies of open-source repositories found a short velocity boost after agent or Cursor adoption that faded within months, while static-analysis warnings and complexity stayed higher.",
+      "decision_points": [
+        "ci-setup",
+        "review-process"
+      ],
+      "applies_when": "A team is adopting an AI IDE or autonomous agent and has no static-analysis or complexity gate in CI.",
+      "not_when": "Static analysis and complexity budgets already block merges.",
+      "prerequisites": [
+        "a static analyser that runs in CI"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0016-agent-adoption-warnings-complexity.md"
+    },
+    {
+      "id": "F-0017",
+      "title": "AI code review comments are acted on far less often than human review comments",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "Three mining studies found AI review suggestions are adopted or acted on much less often than human ones, and agent pull requests reviewed only by bots merge less often than human-reviewed ones.",
+      "decision_points": [
+        "review-process"
+      ],
+      "applies_when": "A team uses or plans an AI review bot on pull requests.",
+      "not_when": "The team already tracks which bot comments lead to code changes and has tuned the bot.",
+      "prerequisites": [
+        "a way to see which review comments led to changes"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0017-ai-review-comments-adoption.md"
+    },
+    {
+      "id": "F-0018",
+      "title": "Design the agent's tools: the agent-computer interface changed results for the same model",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "In the SWE-agent study, a purpose-built agent-computer interface resolved 18% of SWE-bench Lite tasks against 11% for a shell-only agent with the same model; a vendor reports a minimal two-tool scaffold scored 49% on Verified.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team builds or configures custom tools (file editing, search, test running) for a coding agent.",
+      "not_when": "The team uses an off-the-shelf agent whose tools it cannot change.",
+      "prerequisites": [
+        "an evaluation set of the team's own tasks"
+      ],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0018-agent-tool-interface-design.md"
+    },
+    {
+      "id": "F-0019",
+      "title": "A fixed localise-repair-validate pipeline matched agent scaffolds at lower cost",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "Agentless, a fixed three-step pipeline with no autonomous agent loop, resolved 32% of SWE-bench Lite at $0.70 per task, ahead of the open-source agents it compared with.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is building automated bug fixing and considering a full autonomous agent.",
+      "not_when": "Tasks need open-ended exploration that a fixed pipeline cannot express.",
+      "prerequisites": [
+        "an evaluation set of past issues with tests"
+      ],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0019-simple-pipeline-vs-agent.md"
+    },
+    {
+      "id": "F-0020",
+      "title": "Harness choice moves token cost much more than success rate",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "null",
+      "takeaway": "Paired same-model comparisons found little difference in pass rate between harnesses but large differences in cost, up to 40 times the tokens per solved task; under a tight context window one harness change raised solutions sharply.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is choosing between agent harnesses or CLI agents for the same model.",
+      "not_when": "Cost is not a constraint and only success rate matters.",
+      "prerequisites": [
+        "token usage logs per task"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0020-harness-choice-cost.md"
+    },
+    {
+      "id": "F-0021",
+      "title": "Masking old tool output roughly halved agent cost at a similar solve rate",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "On SWE-bench Verified, replacing old tool observations with placeholders cut agent cost by about half at a similar solve rate for most models, matching LLM summarisation; one model lost solve rate.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "Agent runs are long and token cost is dominated by accumulated tool output.",
+      "not_when": "Runs are short, or the model needs to re-read earlier output verbatim.",
+      "prerequisites": [
+        "control over the agent's context handling"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0021-context-observation-masking.md"
+    },
+    {
+      "id": "F-0022",
+      "title": "Agentic search is not automatically better than plain retrieval for code questions",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "On a repository question-answering benchmark, plain semantic search beat planner-plus-subagent search on correctness at under half the cost; another study found keyword search with model-written identifiers matched dense retrieval.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is choosing how its agent finds code: embeddings, keyword search or multi-step agentic search.",
+      "not_when": "The task needs edits across many files rather than answering a question.",
+      "prerequisites": [],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0022-agentic-search-vs-retrieval.md"
+    },
+    {
+      "id": "F-0023",
+      "title": "Scoring parallel candidate patches with an agent-written rubric beat other verifiers in one study",
+      "verdict": "watch",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "Generating several candidate patches and picking one by an agent-written, repository-specific rubric scored at least 3.5 points above the strongest baseline verifier on SWE-Bench Verified, without running tests.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team already samples several candidate patches per task and needs a way to choose one where tests are slow or missing.",
+      "not_when": "A fast, trusted test suite can select the candidate.",
+      "prerequisites": [
+        "multiple candidate patches per task"
+      ],
+      "effort": "large",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0023-verifier-reranking-rubrics.md"
+    },
+    {
+      "id": "F-0024",
+      "title": "Spec-driven development: no rigorous comparison yet; the available evidence is mixed",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "null",
+      "takeaway": "No controlled study compares spec-driven development with other ways of working with agents. A large observational study found spec artifacts did not reduce defects; one non-pre-registered blog benchmark favoured spec tools on defects.",
+      "decision_points": [
+        "project-start",
+        "major-refactor"
+      ],
+      "applies_when": "A team is deciding whether to adopt a spec-driven tool or workflow for agent work and wants to know what evidence exists.",
+      "not_when": "The team has already measured spec-first against its current workflow on its own tickets.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-06-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0024-spec-driven-development-evidence.md"
+    },
+    {
+      "id": "F-0025",
+      "title": "Feature-driven development with agents: no comparative study; one FDD-inspired design beat baselines on 15 apps",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "positive",
+      "takeaway": "No study compares feature-driven development with spec-driven or other methods for agents. One framework simulating the FDD workflow built more complete Android apps than the tools it compared, in its authors' own 15-app test.",
+      "decision_points": [
+        "project-start"
+      ],
+      "applies_when": "A team is considering organising agent work feature by feature on a greenfield app.",
+      "not_when": "The team wants a method ranked by comparative evidence; none exists yet.",
+      "prerequisites": [],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-06-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0025-feature-driven-development-evidence.md"
+    },
+    {
+      "id": "F-0026",
+      "title": "Plan mode: one benchmark found the same accuracy at about double the cost",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "null",
+      "takeaway": "An independent benchmark of a CLI agent's plan mode on 22 open-source tasks found the same 87% accuracy as one-shot prompting at about twice the cost and more time; scoring is not described.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team uses a separate planning step or plan mode on every agent task.",
+      "not_when": "Tasks are large or ambiguous enough that a plan is reviewed and changed by a person before coding.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0026-plan-mode-cost.md"
+    },
+    {
+      "id": "F-0027",
+      "title": "Process-discipline harnesses raised process scores and correctness on their authors' benchmark",
+      "verdict": "watch",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "A new benchmark of planning, verification and recovery discipline reports that structured process harnesses raised process scores by 41% and outcome correctness by 17% over baseline assistants. Authors' own benchmark, not yet replicated.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is considering a harness or skill pack that enforces planning, verification and recovery steps.",
+      "not_when": "The team has its own measured outcomes for such a harness.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0027-process-discipline-harnesses.md"
+    },
+    {
+      "id": "F-0028",
+      "title": "Underspecified tasks are a main failure cause; letting the agent ask clarifying questions helped",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "On an underspecified variant of SWE-bench, letting models ask questions gave up to 74% more performance, though models struggled to spot underspecified tasks; another benchmark found implicit requirements the main bottleneck.",
+      "decision_points": [
+        "project-start",
+        "harness-config"
+      ],
+      "applies_when": "Tickets handed to agents are short or leave requirements implicit.",
+      "not_when": "Tasks come with complete written acceptance criteria.",
+      "prerequisites": [
+        "someone available to answer the agent's questions"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0028-clarify-underspecified-tasks.md"
+    },
+    {
+      "id": "F-0029",
+      "title": "Telling the agent to do TDD itself: gains in greenfield app generation, none on issue fixes in existing repositories",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "null",
+      "takeaway": "When the agent writes its own tests first, results split: large gains in one greenfield web-app study, but no significant change in issue resolution on SWE-bench Verified, more regressions for small models, and several times the tokens.",
+      "decision_points": [
+        "test-strategy"
+      ],
+      "applies_when": "A team is deciding whether to instruct agents to follow test-driven development on their own.",
+      "not_when": "People supply the tests before the agent starts; see F-0007.",
+      "prerequisites": [
+        "a test runner the agent can call"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0029-agent-run-tdd.md"
     }
   ]
 }

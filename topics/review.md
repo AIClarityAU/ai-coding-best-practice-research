@@ -3,6 +3,8 @@
 # Topic: review
 
 - [F-0008](../findings/F-0008-ai-code-review-coverage.md) (test, E3): Two benchmarks found AI review tools detect a minority of known or human-flagged defects, and a field study found their effect on code changes varies widely.
+- [F-0012](../findings/F-0012-ai-adoption-review-load.md) (test, E2): Engineering telemetry found high-AI-adoption teams merged more pull requests but review time rose 91% and PR size 154%; a vendor-run review analysis counted more issues in AI-authored PRs.
+- [F-0017](../findings/F-0017-ai-review-comments-adoption.md) (test, E2): Three mining studies found AI review suggestions are adopted or acted on much less often than human ones, and agent pull requests reviewed only by bots merge less often than human-reviewed ones.
 
 ---
 

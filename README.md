@@ -15,9 +15,30 @@ Updated weekly. Last run: 2026-12-23. Read [METHODOLOGY.md](METHODOLOGY.md) for 
 | [F-0001](findings/F-0001-measure-ai-speedup-own-team.md) | test | Measure AI coding speed-ups on your own team instead of assuming them | E4 | negative | 2026-12-23 |  |
 | [F-0007](findings/F-0007-tests-first-for-agents.md) | test | Give the agent tests before it writes the code | E3 | positive | 2026-12-23 |  |
 | [F-0008](findings/F-0008-ai-code-review-coverage.md) | test | AI code review catches a minority of known defects; keep human review | E3 | negative | 2026-12-23 |  |
+| [F-0018](findings/F-0018-agent-tool-interface-design.md) | test | Design the agent's tools: the agent-computer interface changed results for the same model | E3 | positive | 2026-12-23 | includes vendor-run |
+| [F-0019](findings/F-0019-simple-pipeline-vs-agent.md) | test | A fixed localise-repair-validate pipeline matched agent scaffolds at lower cost | E3 | positive | 2026-12-23 |  |
+| [F-0021](findings/F-0021-context-observation-masking.md) | test | Masking old tool output roughly halved agent cost at a similar solve rate | E3 | positive | 2026-12-23 | includes vendor-run |
+| [F-0028](findings/F-0028-clarify-underspecified-tasks.md) | test | Underspecified tasks are a main failure cause; letting the agent ask clarifying questions helped | E3 | positive | 2026-12-23 |  |
+| [F-0029](findings/F-0029-agent-run-tdd.md) | test | Telling the agent to do TDD itself: gains in greenfield app generation, none on issue fixes in existing repositories | E3 | null | 2026-12-23 |  |
 | [F-0002](findings/F-0002-context-files-agents-md.md) | test | Repository context files (AGENTS.md style): keep them to non-standard instructions | E2 | null | 2026-12-23 |  |
-| [F-0004](findings/F-0004-multi-agent-failure-modes.md) | watch | Multi-agent setups: expect named failure modes, not automatic gains | E3 | negative | 2026-12-23 |  |
+| [F-0010](findings/F-0010-agent-pr-merge-rates.md) | test | Agent-authored pull requests merge at different rates by agent and by task type | E2 | positive | 2026-12-23 |  |
+| [F-0012](findings/F-0012-ai-adoption-review-load.md) | test | AI adoption raises review load: larger pull requests, longer reviews and more issues per PR | E2 | negative | 2026-12-23 | includes vendor-run |
+| [F-0016](findings/F-0016-agent-adoption-warnings-complexity.md) | test | After adopting coding agents, warnings and code complexity rise while velocity gains fade | E2 | negative | 2026-12-23 |  |
+| [F-0017](findings/F-0017-ai-review-comments-adoption.md) | test | AI code review comments are acted on far less often than human review comments | E2 | negative | 2026-12-23 |  |
+| [F-0020](findings/F-0020-harness-choice-cost.md) | test | Harness choice moves token cost much more than success rate | E2 | null | 2026-12-23 |  |
+| [F-0013](findings/F-0013-field-experiments-assistants.md) | test | Randomised trials inside companies found throughput gains from AI code assistants, mostly for junior developers | E1 | positive | 2026-12-23 | vendor-run only |
+| [F-0014](findings/F-0014-ai-assistance-skill-formation.md) | test | AI assistance while learning a new library lowered later quiz scores without saving significant time | E1 | negative | 2026-12-23 | vendor-run only |
+| [F-0004](findings/F-0004-multi-agent-failure-modes.md) | watch | Multi-agent setups: expect named failure modes, not automatic gains | E3 | negative | 2026-12-23 | includes vendor-run |
+| [F-0023](findings/F-0023-verifier-reranking-rubrics.md) | watch | Scoring parallel candidate patches with an agent-written rubric beat other verifiers in one study | E3 | positive | 2026-12-23 |  |
+| [F-0027](findings/F-0027-process-discipline-harnesses.md) | watch | Process-discipline harnesses raised process scores and correctness on their authors' benchmark | E3 | positive | 2026-12-23 |  |
 | [F-0005](findings/F-0005-time-horizon-growth.md) | watch | The length of task agents can finish is growing; re-check task sizing periodically | E2 | positive | 2026-12-23 |  |
+| [F-0011](findings/F-0011-agent-code-post-merge.md) | watch | After merge, agent code is not uniformly worse than human code; outcomes vary by agent and by review | E2 | null | 2026-12-23 |  |
+| [F-0015](findings/F-0015-developer-surveys-trust.md) | watch | Developers use AI tools widely but many distrust their accuracy | E2 | negative | 2026-12-23 | includes vendor-run |
+| [F-0022](findings/F-0022-agentic-search-vs-retrieval.md) | watch | Agentic search is not automatically better than plain retrieval for code questions | E2 | negative | 2026-12-23 |  |
+| [F-0024](findings/F-0024-spec-driven-development-evidence.md) | watch | Spec-driven development: no rigorous comparison yet; the available evidence is mixed | E2 | null | 2026-12-23 |  |
+| [F-0025](findings/F-0025-feature-driven-development-evidence.md) | watch | Feature-driven development with agents: no comparative study; one FDD-inspired design beat baselines on 15 apps | E2 | positive | 2026-12-23 |  |
+| [F-0026](findings/F-0026-plan-mode-cost.md) | watch | Plan mode: one benchmark found the same accuracy at about double the cost | E2 | null | 2026-12-23 |  |
+| [F-0009](findings/F-0009-vendor-telemetry-merged-prs.md) | watch | Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure | E1 | positive | 2026-12-23 | vendor-run only |
 
 ```mermaid
 quadrantChart
@@ -32,6 +53,27 @@ quadrantChart
     F-0006: [0.6, 0.95]
     F-0007: [0.6, 0.5]
     F-0008: [0.6, 0.75]
+    F-0009: [0.2, 0.5]
+    F-0010: [0.4, 0.5]
+    F-0011: [0.4, 0.5]
+    F-0012: [0.4, 0.75]
+    F-0013: [0.2, 0.75]
+    F-0014: [0.2, 0.75]
+    F-0015: [0.4, 0.25]
+    F-0016: [0.4, 0.75]
+    F-0017: [0.4, 0.75]
+    F-0018: [0.6, 0.75]
+    F-0019: [0.6, 0.5]
+    F-0020: [0.4, 0.5]
+    F-0021: [0.6, 0.75]
+    F-0022: [0.4, 0.5]
+    F-0023: [0.6, 0.25]
+    F-0024: [0.4, 0.5]
+    F-0025: [0.4, 0.25]
+    F-0026: [0.4, 0.5]
+    F-0027: [0.6, 0.25]
+    F-0028: [0.6, 0.75]
+    F-0029: [0.6, 0.75]
 ```
 
 ## More

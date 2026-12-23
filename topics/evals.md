@@ -5,6 +5,8 @@
 - [F-0001](../findings/F-0001-measure-ai-speedup-own-team.md) (test, E4): In one randomised trial, experienced developers on mature repositories they knew well were slower with early-2025 AI tools, while believing they were faster.
 - [F-0003](../findings/F-0003-benchmark-scores-upper-bound.md) (adopt, E3): Four independent studies found that public coding-benchmark scores can be inflated by memorisation, weak tests and task defects; check a tool on your own tasks before relying on a score.
 - [F-0005](../findings/F-0005-time-horizon-growth.md) (watch, E2): An independent evaluator reports that the length of software task frontier models complete at 50% success has doubled about every seven months since 2019.
+- [F-0013](../findings/F-0013-field-experiments-assistants.md) (test, E1): Pooled field experiments at three companies found 26% more completed tasks with an AI assistant, larger for less experienced developers; a Google trial estimated 21% less time but not significant. Both are vendor-run.
+- [F-0015](../findings/F-0015-developer-surveys-trust.md) (watch, E2): Large 2025 surveys report near-universal AI use alongside low trust: more developers distrust AI accuracy than trust it, and almost-right answers are the top frustration. Self-reported.
 
 ---
 
