@@ -1,5 +1,6 @@
 """Generator tests: deterministic, correct outputs, empty registry valid."""
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,10 +64,18 @@ class Generator(unittest.TestCase):
             self.assertIn("Not re-checked since 2027-01-04", p.read_text())
 
     def test_empty_registry_is_valid(self):
-        out = generate.generate(ROOT)
-        self.assertIn("No findings are published yet", out["README.md"])
-        self.assertEqual(json.loads(out["feed/findings.json"])["findings"], [])
-        self.assertIsNone(json.loads(out["feed/latest.json"])["last_run"])
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            for d in ("findings", "sources", "log", "ontology", "experiments", "briefs", "topics", "feed"):
+                (root / d).mkdir()
+            shutil.copy(ROOT / "ontology/vocabulary.yml", root / "ontology/vocabulary.yml")
+            for n in ("sources.jsonl", "claims.jsonl"):
+                (root / "sources" / n).write_text("")
+            (root / "log/run-log.md").write_text("# Run log\n\nNone yet.\n")
+            out = generate.generate(root)
+            self.assertIn("No findings are published yet", out["README.md"])
+            self.assertEqual(json.loads(out["feed/findings.json"])["findings"], [])
+            self.assertIsNone(json.loads(out["feed/latest.json"])["last_run"])
 
     def test_cli_check_passes_on_repo(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts/generate.py"), "--check"], capture_output=True)
