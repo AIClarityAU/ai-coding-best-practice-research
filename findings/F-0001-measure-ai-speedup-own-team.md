@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0001
 title: "Measure AI coding speed-ups on your own team instead of assuming them"
 takeaway: "In one randomised trial, experienced developers on mature repositories they knew well were slower with early-2025 AI tools, while believing they were faster."
@@ -28,7 +30,10 @@ not_when: "The team has already timed comparable tasks with and without AI on it
 prerequisites: [a way to time comparable tasks with and without AI]
 effort: medium
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Measure AI coding speed-ups on your own team instead of assuming them

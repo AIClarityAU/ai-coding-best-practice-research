@@ -75,6 +75,7 @@ Verdicts are the maintainers' opinion on the cited evidence at the date shown. T
 ## 5. Findings, structure and vocabulary
 
 - One finding per file, `findings/F-NNNN-<slug>.md`, with a stable id that is never reused.
+- Each page's metadata (the YAML map the generator and lint read, still called frontmatter in this document) sits in a collapsed "Metadata" block at the top of the file, not in bare YAML frontmatter, so GitHub shows one line instead of a large table. The lint rejects bare frontmatter.
 - Entity types: technique, tool, benchmark, study, model, vendor. Relations are capped at five. Decision points are a closed list. All are in [ontology/vocabulary.yml](ontology/vocabulary.yml), which is versioned.
 - A run may propose a new type, topic or decision point in [ontology/candidates.md](ontology/candidates.md). It enters the vocabulary only through a recorded decision with a version bump. Existing findings are not retyped in place.
 - Links cite ids, never headings or line numbers. A number is stated once, in frontmatter or the claim record. Tables, the README and the feeds are generated from it by `scripts/generate.py` and never edited by hand.

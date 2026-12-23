@@ -71,6 +71,11 @@ class Linter:
         self.cache_dir, self.feed_cap = cache_dir, feed_cap
         self.issues = []
 
+    def check_style(self, item):
+        if item.get("style") == "frontmatter":
+            self.err("FM-RENDERED", item["path"], "metadata is bare YAML frontmatter, which GitHub renders as a "
+                     "large table; wrap it in the collapsed <details><summary>Metadata</summary> block")
+
     def err(self, code, path, msg, severity="error"):
         if code not in self.disabled:
             self.issues.append((severity, code, path, msg))
@@ -148,6 +153,7 @@ class Linter:
         if f["error"]:
             self.err("PARSE", p, f["error"])
             return
+        self.check_style(f)
         miss = [k for k in FINDING_REQUIRED if k not in fm]
         ladder_miss = [k for k in LADDER_FIELDS if not isinstance(fm.get(k), bool)]
         applic_miss = [k for k in APPLIC_FIELDS if k not in fm or fm[k] in (None, "", [])
@@ -339,6 +345,7 @@ class Linter:
         if b["error"]:
             self.err("BRIEF-FM", p, b["error"])
             return
+        self.check_style(b)
         if not re.fullmatch(r"\d{4}-W\d{2}\.md", b["name"]):
             self.err("BRIEF-FM", p, "brief filename must be YYYY-Www.md")
         fl = fm_list(b["fm"].get("findings"))
@@ -355,6 +362,7 @@ class Linter:
         if e["error"]:
             self.err("EXP-FIELDS", p, e["error"])
             return
+        self.check_style(e)
         miss = [k for k in EXP_REQUIRED if fm.get(k) in (None, "")]
         if miss:
             self.err("EXP-FIELDS", p, f"missing {miss}")

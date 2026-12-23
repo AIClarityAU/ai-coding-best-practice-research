@@ -125,6 +125,7 @@ CASES = {
     "disclaimer_section_removed": case("DISC-MISSING", lambda r: sub(r, "DISCLAIMER.md", "**No warranty.**", "**Warranty.**")),
     "unfilled_placeholder_at_release": case("DISC-PLACEHOLDER", lambda r: None, release=True),
     "error_retirement_not_in_corrections": case("CORR-MISSING", lambda r: sub(r, F2, "retired_on: 2027-01-04\n", "retired_on: 2027-01-04\nretired_for_error: true\n")),  # pii-ok: test fixture id or public repo slug, not a secret
+    "metadata_as_bare_frontmatter": case("FM-RENDERED", lambda r: (sub(r, F1, generate.FM_OPEN, "---\n"), sub(r, F1, generate.FM_CLOSE, "\n---\n"))),
     "malformed_run_log_line": case("RUNLOG-FORMAT", lambda r: append(r, "log/run-log.md", "- garbage entry\n")),
 }
 

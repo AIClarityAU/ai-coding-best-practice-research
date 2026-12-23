@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0007
 title: "Give the agent tests before it writes the code"
 takeaway: "Two benchmark studies found that giving models test cases before generation raised correctness at function and class level; repository-scale agent work is not yet measured."
@@ -28,7 +30,10 @@ not_when: "The behaviour is exploratory and the tests cannot be written first."
 prerequisites: [tests that state the intended behaviour]
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Give the agent tests before it writes the code

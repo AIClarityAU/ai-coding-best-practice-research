@@ -55,6 +55,22 @@ class Generator(unittest.TestCase):
             for name in ("llms.txt", "FOR-AGENTS.md"):
                 self.assertIn("DISCLAIMER.md", (root / name).read_text())
 
+    def test_metadata_is_collapsed_not_frontmatter(self):
+        """GitHub renders YAML frontmatter as a table; pages carry a collapsed block instead."""
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            pages = list((root / "findings").glob("F-*.md")) + list((root / "briefs").glob("*.md"))
+            pages += list((root / "experiments").glob("X-*.md"))
+            for p in pages + list((ROOT / "findings").glob("F-*.md")) + list((ROOT / "briefs").glob("*.md")):
+                text = p.read_text()
+                self.assertTrue(text.startswith(generate.FM_OPEN), p.name)
+                self.assertFalse(text.startswith("---"), p.name)
+                # a blank line must follow </details>, or GitHub swallows the heading into the HTML block
+                self.assertIn("</details>\n\n", text, p.name)
+            f1 = (root / "findings/F-0001-example-spec-first.md").read_text()
+            end = f1.index(generate.FM_CLOSE) + len(generate.FM_CLOSE)
+            self.assertTrue(f1[end:].startswith(generate.BANNER_BEGIN))
+
     def test_not_rechecked_badge_after_review_by(self):
         with tempfile.TemporaryDirectory() as t:
             root = make_repo(t)

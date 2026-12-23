@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (BLOB_BASE, RAW_BASE, REPO_SLUG, VERDICTS, fm_list,  # noqa: E402
-                    level_index, load_repo)
+                    level_index, load_repo, metadata_end, FM_OPEN, FM_CLOSE)  # noqa: F401
 
 SCHEMA_VERSION = 1
 BANNER_BEGIN = "<!-- BEGIN GENERATED BANNERS -->"
@@ -102,10 +102,9 @@ def with_banners(text, lines):
     pat = re.compile(re.escape(BANNER_BEGIN) + r".*?" + re.escape(BANNER_END) + r"\n?", re.S)
     if pat.search(text):
         return pat.sub(lambda _: block, text, count=1)
-    end = text.find("\n---\n", 4)
-    if end < 0:
+    cut = metadata_end(text)
+    if cut < 0:
         return text
-    cut = end + 5
     return text[:cut] + block + text[cut:]
 
 

@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0003
 title: "Treat public coding-benchmark scores as an upper bound when choosing a tool"
 takeaway: "Four independent studies found that public coding-benchmark scores can be inflated by memorisation, weak tests and task defects; check a tool on your own tasks before relying on a score."
@@ -28,7 +30,10 @@ not_when: "The team already evaluates tools on its own held-out tasks."
 prerequisites: [a small set of the team's own tasks with known-good fixes]
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Treat public coding-benchmark scores as an upper bound when choosing a tool

@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0004
 title: "Multi-agent setups: expect named failure modes, not automatic gains"
 takeaway: "A public taxonomy of multi-agent failures, built from annotated traces, groups them into system design, inter-agent misalignment and task verification; the authors say gains on benchmarks are often minimal."
@@ -28,7 +30,10 @@ not_when: "A single agent already meets the team's needs."
 prerequisites: []
 effort: medium
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Multi-agent setups: expect named failure modes, not automatic gains
