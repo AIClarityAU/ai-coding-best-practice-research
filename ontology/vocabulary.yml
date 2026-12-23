@@ -1,4 +1,4 @@
-version: 1
+version: 2
 entity_types: [technique, tool, benchmark, study, model, vendor]
 relations:
   - supersedes
@@ -21,3 +21,5 @@ topics:
   - review
   - evals
   - tools
+  - methodology
+  - frameworks

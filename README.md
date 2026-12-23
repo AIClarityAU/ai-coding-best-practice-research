@@ -44,6 +44,8 @@ quadrantChart
 - [Topic: review](topics/review.md)
 - [Topic: evals](topics/evals.md)
 - [Topic: tools](topics/tools.md)
+- [Topic: methodology](topics/methodology.md)
+- [Topic: frameworks](topics/frameworks.md)
 
 ---
 
