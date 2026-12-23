@@ -27,7 +27,7 @@ Disclosure of bias:
 
 The run is on Mondays. The cross-vendor review follows on Thursday and the next run reads it.
 
-1. **Scout.** Candidates from the last seven days, plus new evidence on existing findings, starting from [sources/watchlist.yml](sources/watchlist.yml).
+1. **Scout.** Candidates from the last seven days, plus new evidence on existing findings, starting from [sources/watchlist.yml](sources/watchlist.yml). The scout does not limit itself to journals or arXiv: engineering blogs, vendor reports, practitioner surveys and public harness results are searched too (section 3, "Which sources count").
 2. **Fetch primary sources.** A claim seen only in a search summary is marked unverified and cannot be ranked above "watch".
 3. **Extract** one claim record per finding: technique, outcome, baseline, task or benchmark, sample size, reproducibility, confounders, who funded or ran it.
 4. **Verify.** The three machine checks in section 6.
@@ -46,8 +46,21 @@ Fetched web pages are untrusted. The scout and extractor run with no repository 
 | E4 | Controlled study (randomised or pre-registered), not yet replicated |
 | E3 | Reproducible benchmark or experiment with public harness and data |
 | E2 | Case study or blog with disclosed methodology |
-| E1 | Vendor-only benchmark |
+| E1 | Vendor-run evidence only (a benchmark, study or report by the vendor of the tool assessed) |
 | E0 | Anecdote |
+
+### Which sources count
+
+Publication venue does not set the level; the method does. No source needs to be peer reviewed or published in a journal. A preprint, engineering blog post, vendor report, practitioner survey, public harness result or dataset qualifies when it discloses its method and reports real data (numbers with a baseline or sample size), and it earns the rung its method earns: a blog post that reports a randomised comparison with its design disclosed is E4, the same as a paper. A page with no disclosed method or no data is an anecdote (E0) wherever it appears. News articles about a study are not sources; the study is. Each source record names its `type` (paper, preprint, blog, vendor-report, survey, harness-results, dataset, docs) and its `author_org`.
+
+### Vendor-run evidence
+
+Evidence produced by the vendor of the tool being assessed is allowed and is labelled **vendor-run**:
+
+- Each finding lists `tool_vendors`, the makers of the tools it assesses (empty for a technique not tied to a tool). A finding in the `tools` topic must name at least one.
+- A source whose `author_org` is one of those vendors must carry `independence: vendor-run`. The lint rejects it otherwise.
+- The finding page shows a "vendor-run" banner naming the source and vendor, the landing table shows a "vendor-run" marker, and `feed/findings.json` carries `vendor_run` and `vendor_only`.
+- Vendor-run sources never count towards `independent_sources`. A finding whose evidence is all vendor-run is E1 at most (E0 with no disclosed method), so it can be "test" or "watch" but never "adopt", whatever its method. Where a finding mixes sources, its ladder fields record what the independent sources earn.
 
 Rules:
 

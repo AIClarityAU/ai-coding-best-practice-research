@@ -20,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: false
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: []
 retired_reason:

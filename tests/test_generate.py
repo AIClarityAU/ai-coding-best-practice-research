@@ -71,6 +71,16 @@ class Generator(unittest.TestCase):
             end = f1.index(generate.FM_CLOSE) + len(generate.FM_CLOSE)
             self.assertTrue(f1[end:].startswith(generate.BANNER_BEGIN))
 
+    def test_vendor_run_shown_plainly(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            f1 = (root / "findings/F-0001-example-spec-first.md").read_text()
+            self.assertIn("**Includes vendor-run evidence** (S-0003 by ExampleVendor)", f1)
+            self.assertIn("includes vendor-run", (root / "README.md").read_text())
+            fj = json.loads((root / "feed/findings.json").read_text())["findings"][0]
+            self.assertTrue(fj["vendor_run"])
+            self.assertFalse(fj["vendor_only"])
+
     def test_not_rechecked_badge_after_review_by(self):
         with tempfile.TemporaryDirectory() as t:
             root = make_repo(t)

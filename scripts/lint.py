@@ -27,13 +27,17 @@ from common import (DIRECTIONS, EFFORTS, EXP_STATUSES, LEVELS, STATUSES, VERDICT
 FINDING_REQUIRED = [
     "id", "title", "takeaway", "topic", "status", "verdict", "evidence_level", "direction",
     "practical_value", "first_published", "last_verified", "review_by", "sources",
-    "independent_sources", "vendor_only", "supersedes", "superseded_by", "retired_reason",
+    "independent_sources", "vendor_only", "tool_vendors", "supersedes", "superseded_by", "retired_reason",
     "vocabulary_version", "decision_points", "applies_when", "not_when", "prerequisites",
     "effort", "reversible"]
 LADDER_FIELDS = ["replicated", "controlled", "public_harness", "disclosed_methodology"]
 APPLIC_FIELDS = ["decision_points", "applies_when", "not_when", "prerequisites", "effort", "reversible"]
 SOURCE_REQUIRED = ["id", "url", "archive_url", "content_hash", "fetched", "type",
-                   "independence", "origin_study", "published"]
+                   "independence", "origin_study", "published", "author_org"]
+# No type requires peer review or journal publication. A blog post, vendor report or
+# engineering write-up with a disclosed method and real data earns the ladder level
+# its method earns (METHODOLOGY.md section 3).
+SOURCE_TYPES = ["paper", "preprint", "blog", "vendor-report", "survey", "harness-results", "dataset", "docs"]
 CLAIM_REQUIRED = ["finding", "claim", "source", "quote", "locator", "url", "archive_url",
                   "content_hash", "fetched", "checks"]
 CHECKS = ["quote_found", "link_live", "supports_claim"]
@@ -136,8 +140,10 @@ class Linter:
             miss = [k for k in SOURCE_REQUIRED if k not in s or s[k] in (None, "")]
             if miss or not re.fullmatch(r"S-\d{4}", str(sid)):
                 self.err("SRC-FIELDS", "sources/sources.jsonl", f"{sid}: missing/bad {miss or 'id'}")
-            if s.get("independence") not in ("independent", "vendor"):
-                self.err("SRC-FIELDS", "sources/sources.jsonl", f"{sid}: independence must be independent|vendor")
+            if s.get("independence") not in ("independent", "vendor-run"):
+                self.err("SRC-FIELDS", "sources/sources.jsonl", f"{sid}: independence must be independent|vendor-run")
+            if s.get("type") and s["type"] not in SOURCE_TYPES:
+                self.err("SRC-FIELDS", "sources/sources.jsonl", f"{sid}: type must be one of {SOURCE_TYPES}")
             if s.get("content_hash") and not HASH.match(str(s["content_hash"])):
                 self.err("SRC-FIELDS", "sources/sources.jsonl", f"{sid}: content_hash must be sha256:<64 hex>")
             for k in ("url", "archive_url"):
@@ -203,6 +209,8 @@ class Linter:
                          f"distinct independent studies={len(groups)} (articles on one study count once)")
             if fm.get("vendor_only") is not (len(groups) == 0):
                 self.err("INDEP-COUNT", p, "vendor_only must be true exactly when no independent source exists")
+        # vendor-run label: evidence produced by the vendor of the tool assessed
+        self.check_vendor_run(p, fm, known)
         # ladder
         if not miss and not ladder_miss and fm.get("evidence_level") in LEVELS:
             comp = computed_level(fm)
@@ -252,6 +260,16 @@ class Linter:
                 self.err("CLAIM-FIELDS", p, f"claim cites {c.get('source')} which is not in the finding's sources")
             if norm_ws(c.get("claim")) and norm_ws(c.get("claim")) not in norm_ws(body):
                 self.err("CLAIM-NOT-ON-PAGE", p, f"claim text not found on page: {str(c.get('claim'))[:60]}")
+
+    def check_vendor_run(self, p, fm, known):
+        vendors = [str(v).lower() for v in fm_list(fm.get("tool_vendors")) if str(v).strip()]
+        if fm.get("topic") == "tools" and not vendors:
+            self.err("VENDOR-RUN", p, "a tools finding must name the vendor(s) of the tool assessed in tool_vendors")
+        for s in known:
+            org = str(s.get("author_org") or "").lower()
+            if any(v in org for v in vendors) and s.get("independence") != "vendor-run":
+                self.err("VENDOR-RUN", p, f"{s.get('id')} was produced by {s.get('author_org')}, a vendor of the "
+                         "tool assessed; label it independence: vendor-run")
 
     def check_feed_fields(self, p, fm):
         texts = [(k, fm.get(k)) for k in FEED_CAPS]

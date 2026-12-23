@@ -20,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: false
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: [F-0001]
 retired_reason: "Superseded by stronger evidence for a different method."

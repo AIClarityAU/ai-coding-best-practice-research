@@ -1,5 +1,9 @@
 # Source watchlist
 # Starting points for the weekly scout. Add a source by pull request.
+# No source needs peer review or journal publication: anything that discloses a
+# method and reports real data qualifies at the level its method earns
+# (METHODOLOGY.md section 3). Evidence by the vendor of the tool assessed is
+# allowed and labelled vendor-run.
 arxiv:
   - https://arxiv.org/list/cs.SE/recent
   - https://arxiv.org/list/cs.AI/recent
@@ -7,7 +11,12 @@ leaderboards:
   - https://www.swebench.com/
 independent_evaluators:
   - https://metr.org/research/
+practitioner_surveys:
+  - https://dora.dev/research/
+  - https://survey.stackoverflow.co/
 engineering_blogs:
-  - "disclosed-methodology engineering blogs: add entries as they qualify"
+  - "disclosed-methodology engineering blogs, including vendor engineering blogs (label vendor-run where the vendor's own tool is assessed)"
+vendor_reports:
+  - "vendor productivity and usage reports with a disclosed method (always vendor-run for the vendor's own tool)"
 open_source_harnesses:
-  - "major open-source agent harness repositories: add entries as they qualify"
+  - "major open-source agent harness repositories and their published evaluation results"

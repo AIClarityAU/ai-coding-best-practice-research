@@ -21,6 +21,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0001-measure-ai-speedup-own-team.md"
     },
@@ -44,6 +46,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0002-context-files-agents-md.md"
     },
@@ -67,6 +71,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0003-benchmark-scores-upper-bound.md"
     },
@@ -87,6 +93,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0004-multi-agent-failure-modes.md"
     },
@@ -107,6 +115,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0005-time-horizon-growth.md"
     },
@@ -130,6 +140,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0006-security-check-agent-code.md"
     },
@@ -152,6 +164,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0007-tests-first-for-agents.md"
     },
@@ -174,6 +188,8 @@
       "reversible": true,
       "last_verified": "2026-12-23",
       "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0008-ai-code-review-coverage.md"
     }

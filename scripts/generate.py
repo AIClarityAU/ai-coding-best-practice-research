@@ -91,10 +91,24 @@ def banners(m, f):
             and str(fm["review_by"]) < m.last_run):
         out.append(f"> **Not re-checked since {fm.get('last_verified')}** "
                    f"(re-check was due {fm['review_by']}).")
+    vr = vendor_run_sources(m, fm)
+    if vr:
+        who = "; ".join(f"{s['id']} by {s.get('author_org')}" for s in vr)
+        if fm.get("vendor_only") is True:
+            out.append(f"> **Vendor-run evidence only** ({who}). Every source was produced by the vendor of "
+                       "the tool assessed. No independent source confirms it, so it cannot rank above E1.")
+        else:
+            out.append(f"> **Includes vendor-run evidence** ({who}): produced by the vendor of the tool "
+                       "assessed, and not counted as an independent source.")
     if fm.get("disputed") is True:
         out.append("> **Disputed.** An independent reviewer objects to this finding; "
                    "both positions are linked in the evidence log below.")
     return out
+
+
+def vendor_run_sources(m, fm):
+    byid = {s.get("id"): s for s in m.repo["sources"]}
+    return [byid[s] for s in fm_list(fm.get("sources")) if s in byid and byid[s].get("independence") == "vendor-run"]
 
 
 def with_banners(text, lines):
@@ -121,6 +135,8 @@ def findings_json(m):
             "prerequisites": fm_list(fm.get("prerequisites")), "effort": fm.get("effort"),
             "reversible": fm.get("reversible"), "last_verified": fm.get("last_verified"),
             "review_by": fm.get("review_by"),
+            "vendor_run": bool(vendor_run_sources(m, fm)),
+            "vendor_only": fm.get("vendor_only") is True,
             "tests_in_progress": [{"id": e["fm"].get("id"),
                                    "expected_completion": e["fm"].get("expected_completion")}
                                   for e in m.tests_for(fm["id"])],
@@ -202,6 +218,8 @@ def readme(m):
                 marks.append("not re-checked")
             if fm.get("disputed") is True:
                 marks.append("disputed")
+            if vendor_run_sources(m, fm):
+                marks.append("vendor-run only" if fm.get("vendor_only") is True else "includes vendor-run")
             L.append(f"| {link(f)} | {_cell(fm.get('verdict'))} | {_cell(fm.get('title'))} | "
                      f"{_cell(fm.get('evidence_level'))} | {_cell(fm.get('direction'))} | "
                      f"{_cell(fm.get('last_verified'))} | {', '.join(marks)} |")
