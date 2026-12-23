@@ -1,4 +1,181 @@
 {
   "schema_version": 1,
-  "findings": []
+  "findings": [
+    {
+      "id": "F-0001",
+      "title": "Measure AI coding speed-ups on your own team instead of assuming them",
+      "verdict": "test",
+      "evidence_level": "E4",
+      "direction": "negative",
+      "takeaway": "In one randomised trial, experienced developers on mature repositories they knew well were slower with early-2025 AI tools, while believing they were faster.",
+      "decision_points": [
+        "project-start",
+        "review-process"
+      ],
+      "applies_when": "Experienced developers use AI coding tools on mature codebases they already know well, and the team assumes a speed-up.",
+      "not_when": "The team has already timed comparable tasks with and without AI on its own work.",
+      "prerequisites": [
+        "a way to time comparable tasks with and without AI"
+      ],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0001-measure-ai-speedup-own-team.md"
+    },
+    {
+      "id": "F-0002",
+      "title": "Repository context files (AGENTS.md style): keep them to non-standard instructions",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "null",
+      "takeaway": "One study found repository context files did not generally raise agent task success and raised cost; instructions in them were followed, repository overviews did not help.",
+      "decision_points": [
+        "harness-config",
+        "project-start"
+      ],
+      "applies_when": "A repository has, or is about to add, a context file for coding agents with general overviews of the codebase.",
+      "not_when": "The context file only lists non-standard conventions or commands the agent cannot infer.",
+      "prerequisites": [
+        "a set of past tasks to replay with and without the file"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0002-context-files-agents-md.md"
+    },
+    {
+      "id": "F-0003",
+      "title": "Treat public coding-benchmark scores as an upper bound when choosing a tool",
+      "verdict": "adopt",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "Four independent studies found that public coding-benchmark scores can be inflated by memorisation, weak tests and task defects; check a tool on your own tasks before relying on a score.",
+      "decision_points": [
+        "harness-config",
+        "test-strategy"
+      ],
+      "applies_when": "A team compares coding agents or models using public leaderboard scores such as SWE-bench Verified.",
+      "not_when": "The team already evaluates tools on its own held-out tasks.",
+      "prerequisites": [
+        "a small set of the team's own tasks with known-good fixes"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0003-benchmark-scores-upper-bound.md"
+    },
+    {
+      "id": "F-0004",
+      "title": "Multi-agent setups: expect named failure modes, not automatic gains",
+      "verdict": "watch",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "A public taxonomy of multi-agent failures, built from annotated traces, groups them into system design, inter-agent misalignment and task verification; the authors say gains on benchmarks are often minimal.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team is moving from a single coding agent to several cooperating agents.",
+      "not_when": "A single agent already meets the team's needs.",
+      "prerequisites": [],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0004-multi-agent-failure-modes.md"
+    },
+    {
+      "id": "F-0005",
+      "title": "The length of task agents can finish is growing; re-check task sizing periodically",
+      "verdict": "watch",
+      "evidence_level": "E2",
+      "direction": "positive",
+      "takeaway": "An independent evaluator reports that the length of software task frontier models complete at 50% success has doubled about every seven months since 2019.",
+      "decision_points": [
+        "project-start"
+      ],
+      "applies_when": "A team decides how large a task to hand to an agent in one go.",
+      "not_when": "Tasks are already sized from the team's own measured success rates.",
+      "prerequisites": [],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0005-time-horizon-growth.md"
+    },
+    {
+      "id": "F-0006",
+      "title": "Check agent-generated code for security separately from functional tests",
+      "verdict": "adopt",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "Three independent studies found that agent-generated code that passes functional checks is often insecure, and one found security hints in the prompt did not fix it; add a separate security check.",
+      "decision_points": [
+        "ci-setup",
+        "review-process"
+      ],
+      "applies_when": "Agent-written code reaches production or handles user data, authentication or untrusted input.",
+      "not_when": "Throwaway prototypes that never handle real users or data.",
+      "prerequisites": [
+        "a security scanner or a security review step"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0006-security-check-agent-code.md"
+    },
+    {
+      "id": "F-0007",
+      "title": "Give the agent tests before it writes the code",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "positive",
+      "takeaway": "Two benchmark studies found that giving models test cases before generation raised correctness at function and class level; repository-scale agent work is not yet measured.",
+      "decision_points": [
+        "test-strategy"
+      ],
+      "applies_when": "The team can write or select tests for a change before asking an agent to implement it.",
+      "not_when": "The behaviour is exploratory and the tests cannot be written first.",
+      "prerequisites": [
+        "tests that state the intended behaviour"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0007-tests-first-for-agents.md"
+    },
+    {
+      "id": "F-0008",
+      "title": "AI code review catches a minority of known defects; keep human review",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "Two benchmarks found AI review tools detect a minority of known or human-flagged defects, and a field study found their effect on code changes varies widely.",
+      "decision_points": [
+        "review-process"
+      ],
+      "applies_when": "A team is considering AI code review as a replacement for, or addition to, human review.",
+      "not_when": "AI review is already run alongside human review with its hit rate measured.",
+      "prerequisites": [
+        "a record of issues found in human review"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0008-ai-code-review-coverage.md"
+    }
+  ]
 }

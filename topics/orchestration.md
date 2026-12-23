@@ -2,8 +2,7 @@
 
 # Topic: orchestration
 
-No findings in this topic yet.
-
+- [F-0004](../findings/F-0004-multi-agent-failure-modes.md) (watch, E3): A public taxonomy of multi-agent failures, built from annotated traces, groups them into system design, inter-agent misalignment and task verification; the authors say gains on benchmarks are often minimal.
 
 ---
 

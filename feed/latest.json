@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "last_run": null,
-  "last_changed": null,
-  "next_expected": null,
+  "last_run": "2026-12-23",
+  "last_changed": "2026-12-23",
+  "next_expected": "2026-12-30",
   "counts": {
-    "current": 0,
+    "current": 8,
     "retired": 0,
     "by_verdict": {
-      "adopt": 0,
-      "test": 0,
-      "watch": 0,
+      "adopt": 2,
+      "test": 4,
+      "watch": 2,
       "ignore": 0
     },
     "tests_in_progress": 0

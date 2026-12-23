@@ -2,8 +2,7 @@
 
 # Topic: review
 
-No findings in this topic yet.
-
+- [F-0008](../findings/F-0008-ai-code-review-coverage.md) (test, E3): Two benchmarks found AI review tools detect a minority of known or human-flagged defects, and a field study found their effect on code changes varies widely.
 
 ---
 

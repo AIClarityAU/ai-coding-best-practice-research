@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 .ai-coding-research.json
+.private-cache/
