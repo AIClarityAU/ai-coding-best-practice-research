@@ -4,14 +4,14 @@
   "last_changed": "2026-12-23",
   "next_expected": "2026-12-30",
   "counts": {
-    "current": 29,
+    "current": 33,
     "retired": 0,
     "by_verdict": {
       "adopt": 2,
-      "test": 16,
-      "watch": 11,
+      "test": 18,
+      "watch": 13,
       "ignore": 0
     },
-    "tests_in_progress": 0
+    "tests_in_progress": 1
   }
 }

@@ -568,7 +568,12 @@
       "review_by": "2027-06-23",
       "vendor_run": false,
       "vendor_only": false,
-      "tests_in_progress": [],
+      "tests_in_progress": [
+        {
+          "id": "X-0002",
+          "expected_completion": "2027-06-30"
+        }
+      ],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0024-spec-driven-development-evidence.md"
     },
     {
@@ -685,6 +690,105 @@
       "vendor_only": false,
       "tests_in_progress": [],
       "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0029-agent-run-tdd.md"
+    },
+    {
+      "id": "F-0030",
+      "title": "Benchmark-passing agent patches were merged by maintainers far less often than the grader implied",
+      "verdict": "test",
+      "evidence_level": "E2",
+      "direction": "negative",
+      "takeaway": "Maintainers of three open-source repositories reviewed agent patches and merged far fewer than the automated benchmark grader accepted. Check whether passing the tests means a patch would be merged.",
+      "decision_points": [
+        "review-process",
+        "ci-setup"
+      ],
+      "applies_when": "A team uses an automated benchmark or test pass rate to judge whether agent patches are mergeable.",
+      "not_when": "Agent output already goes through human maintainer review before any decision relies on it.",
+      "prerequisites": [
+        "a few maintainers able to review sample patches"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0030-maintainer-merge-vs-benchmark-pass.md"
+    },
+    {
+      "id": "F-0031",
+      "title": "Agent code grew more verbose and more eroded as agents extended their own solutions over successive changes",
+      "verdict": "test",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "On a benchmark where agents extend their own code through changing specifications, structural erosion and verbosity rose in most runs, and quality instructions lowered the starting level without slowing the decline.",
+      "decision_points": [
+        "review-process",
+        "ci-setup"
+      ],
+      "applies_when": "Agents extend the same code over many successive changes and nobody inspects structure between changes.",
+      "not_when": "Each agent task is a one-off change that a human reviews and restructures before the next.",
+      "prerequisites": [
+        "a code complexity or duplication metric run in CI"
+      ],
+      "effort": "medium",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0031-agent-code-erosion-iterative-extension.md"
+    },
+    {
+      "id": "F-0032",
+      "title": "On long-horizon benchmarks, agents completed few whole tasks even when they passed most individual checks",
+      "verdict": "watch",
+      "evidence_level": "E3",
+      "direction": "negative",
+      "takeaway": "Two public benchmarks of long software work found that frontier agents completed few whole tasks or products, even where most individual test plans passed. Expect end-to-end reliability to trail per-check scores.",
+      "decision_points": [
+        "project-start",
+        "harness-config"
+      ],
+      "applies_when": "A team plans to hand an agent a multi-hour or multi-feature build with little supervision.",
+      "not_when": "Work is split into short tasks that a person checks one by one.",
+      "prerequisites": [
+        "an end-to-end acceptance check for the whole product"
+      ],
+      "effort": "small",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": false,
+      "vendor_only": false,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0032-whole-product-reliability-long-horizon.md"
+    },
+    {
+      "id": "F-0033",
+      "title": "A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection",
+      "verdict": "watch",
+      "evidence_level": "E1",
+      "direction": "null",
+      "takeaway": "The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository later retired automatic post-task reflection. No source here measures self-evolution itself.",
+      "decision_points": [
+        "harness-config"
+      ],
+      "applies_when": "A team considers letting an agent rewrite its own prompts, memory or harness automatically.",
+      "not_when": "The agent's prompts, memory and harness change only through human-reviewed commits.",
+      "prerequisites": [
+        "a way to measure agent success before and after each self-change"
+      ],
+      "effort": "large",
+      "reversible": true,
+      "last_verified": "2026-12-23",
+      "review_by": "2027-03-23",
+      "vendor_run": true,
+      "vendor_only": true,
+      "tests_in_progress": [],
+      "url": "https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0033-self-improving-agent-no-isolated-measure.md"
     }
   ]
 }

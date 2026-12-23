@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI coding best practice research: changes</title>
+  <subtitle>Evidence-ranked weekly review of AI coding agents and agentic software development: spec-driven development, context engineering, multi-agent orchestration, verification loops, code review and evals. What to adopt, test, watch or ignore, with baselines, sample sizes, null results and direct sources.</subtitle>
+  <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/README.md"/>
+  <link rel="self" href="https://raw.githubusercontent.com/AIClarityAU/ai-coding-best-practice-research/main/feed/atom.xml"/>
+  <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:feed</id>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <author><name>The maintainers</name></author>
+  <entry>
+    <title>F-0033 added: A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0033-self-improving-agent-no-isolated-measure.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0033:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0032 added: On long-horizon benchmarks, agents completed few whole tasks even when they passed most individual checks</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0032-whole-product-reliability-long-horizon.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0032:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0031 added: Agent code grew more verbose and more eroded as agents extended their own solutions over successive changes</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0031-agent-code-erosion-iterative-extension.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0031:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0030 added: Benchmark-passing agent patches were merged by maintainers far less often than the grader implied</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0030-maintainer-merge-vs-benchmark-pass.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0030:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0029 added: Telling the agent to do TDD itself: gains in greenfield app generation, none on issue fixes in existing repositories</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0029-agent-run-tdd.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0029:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0028 added: Underspecified tasks are a main failure cause; letting the agent ask clarifying questions helped</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0028-clarify-underspecified-tasks.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0028:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0027 added: Process-discipline harnesses raised process scores and correctness on their authors' benchmark</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0027-process-discipline-harnesses.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0027:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0026 added: Plan mode: one benchmark found the same accuracy at about double the cost</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0026-plan-mode-cost.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0026:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0025 added: Feature-driven development with agents: no comparative study; one FDD-inspired design beat baselines on 15 apps</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0025-feature-driven-development-evidence.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0025:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0024 added: Spec-driven development: no rigorous comparison yet; the available evidence is mixed</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0024-spec-driven-development-evidence.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0024:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0023 added: Scoring parallel candidate patches with an agent-written rubric beat other verifiers in one study</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0023-verifier-reranking-rubrics.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0023:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0022 added: Agentic search is not automatically better than plain retrieval for code questions</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0022-agentic-search-vs-retrieval.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0022:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0021 added: Masking old tool output roughly halved agent cost at a similar solve rate</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0021-context-observation-masking.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0021:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0020 added: Harness choice moves token cost much more than success rate</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0020-harness-choice-cost.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0020:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0019 added: A fixed localise-repair-validate pipeline matched agent scaffolds at lower cost</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0019-simple-pipeline-vs-agent.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0019:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0018 added: Design the agent's tools: the agent-computer interface changed results for the same model</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0018-agent-tool-interface-design.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0018:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0017 added: AI code review comments are acted on far less often than human review comments</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0017-ai-review-comments-adoption.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0017:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0016 added: After adopting coding agents, warnings and code complexity rise while velocity gains fade</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0016-agent-adoption-warnings-complexity.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0016:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0015 added: Developers use AI tools widely but many distrust their accuracy</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0015-developer-surveys-trust.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0015:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0014 added: AI assistance while learning a new library lowered later quiz scores without saving significant time</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0014-ai-assistance-skill-formation.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0014:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0013 added: Randomised trials inside companies found throughput gains from AI code assistants, mostly for junior developers</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0013-field-experiments-assistants.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0013:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0012 added: AI adoption raises review load: larger pull requests, longer reviews and more issues per PR</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0012-ai-adoption-review-load.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0012:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0011 added: After merge, agent code is not uniformly worse than human code; outcomes vary by agent and by review</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0011-agent-code-post-merge.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0011:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0010 added: Agent-authored pull requests merge at different rates by agent and by task type</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0010-agent-pr-merge-rates.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0010:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0009 added: Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0009-vendor-telemetry-merged-prs.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0009:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0008 added: AI code review catches a minority of known defects; keep human review</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0008-ai-code-review-coverage.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0008:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0008 amended: AI code review catches a minority of known defects; keep human review</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0008-ai-code-review-coverage.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0008:amended:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Added the maintainers' own descriptive measurement of reviewer disagreement on an AI review panel, X-0001; it adds context and does not change the verdict.</summary>
+  </entry>
+  <entry>
+    <title>F-0007 added: Give the agent tests before it writes the code</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0007-tests-first-for-agents.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0007:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0007 amended: Give the agent tests before it writes the code</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0007-tests-first-for-agents.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0007:amended:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Added TDFlow: supplying human-written tests to a test-driven repair workflow gave high resolve rates on SWE-bench at repository scale.</summary>
+  </entry>
+  <entry>
+    <title>F-0006 added: Check agent-generated code for security separately from functional tests</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0006-security-check-agent-code.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0006:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0005 added: The length of task agents can finish is growing; re-check task sizing periodically</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0005-time-horizon-growth.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0005:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0004 added: Multi-agent setups: expect named failure modes, not automatic gains</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0004-multi-agent-failure-modes.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0004:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0004 amended: Multi-agent setups: expect named failure modes, not automatic gains</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0004-multi-agent-failure-modes.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0004:amended:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Added a manager-worker experiment on SWE-bench Lite and a vendor-run multi-agent research system report.</summary>
+  </entry>
+  <entry>
+    <title>F-0003 added: Treat public coding-benchmark scores as an upper bound when choosing a tool</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0003-benchmark-scores-upper-bound.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0003:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0002 added: Repository context files (AGENTS.md style): keep them to non-standard instructions</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0002-context-files-agents-md.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0002:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0001 added: Measure AI coding speed-ups on your own team instead of assuming them</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0001-measure-ai-speedup-own-team.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0001:added:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>F-0001 amended: Measure AI coding speed-ups on your own team instead of assuming them</title>
+    <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0001-measure-ai-speedup-own-team.md"/>
+    <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0001:amended:2026-12-23</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>METR follow-up with 57 developers added; METR calls its own new estimates an unreliable signal because developers withheld tasks.</summary>
+  </entry>
+</feed>

@@ -6,6 +6,11 @@
 - [F-0012](../findings/F-0012-ai-adoption-review-load.md) (test, E2): Engineering telemetry found high-AI-adoption teams merged more pull requests but review time rose 91% and PR size 154%; a vendor-run review analysis counted more issues in AI-authored PRs.
 - [F-0017](../findings/F-0017-ai-review-comments-adoption.md) (test, E2): Three mining studies found AI review suggestions are adopted or acted on much less often than human ones, and agent pull requests reviewed only by bots merge less often than human-reviewed ones.
 
+Further reading, not yet findings (the source has not been through the proof pipeline; read it yourself before relying on it):
+
+- [Approval Laundering: Systematizing Approval--Execution Binding Failures in AI Coding-Agent Harnesses](https://arxiv.org/abs/2609.38983) (arXiv preprint, listed from its title only; its method and results have not been checked here)
+- [OpenCodeReview: Determinism over Non-Determinism for Cost-Effective Agent-Based Code Review](https://arxiv.org/abs/2608.09290) (arXiv preprint, listed from its title only; its method and results have not been checked here)
+
 ---
 
 General information only, written largely by AI with limited human review; it can contain errors and is not professional advice.

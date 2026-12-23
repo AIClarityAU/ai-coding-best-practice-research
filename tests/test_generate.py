@@ -110,3 +110,38 @@ class Generator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Promotion(unittest.TestCase):
+    def test_atom_feed_from_changes(self):
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            tree = ET.fromstring((root / "feed/atom.xml").read_text(encoding="utf-8"))
+            ns = {"a": "http://www.w3.org/2005/Atom"}
+            ch = json.loads((root / "feed/changes.json").read_text())["changes"]
+            entries = tree.findall("a:entry", ns)
+            self.assertEqual(len(entries), len(ch))
+            self.assertEqual(tree.find("a:updated", ns).text, max(c["date"] for c in ch) + "T00:00:00Z")
+            ids = [e.find("a:id", ns).text for e in entries]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertTrue(all(e.find("a:link", ns).get("href").startswith("https://") for e in entries))
+
+    def test_this_week_block_from_latest_brief(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            readme = (root / "README.md").read_text()
+            self.assertIn("## This week", readme)
+            self.assertIn("briefs/2027-W01.md", readme)
+            block = readme.split("## This week")[1].split("## Current findings")[0]
+            self.assertLessEqual(sum(1 for l in block.splitlines() if l.startswith("- ")), 5)
+            self.assertIn("F-0001", block)
+
+    def test_topic_pointers_render(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            (root / "sources").mkdir(exist_ok=True)
+            (root / "sources/pointers.jsonl").write_text(json.dumps(
+                {"topic": "planning", "title": "A study", "url": "https://example.org/x", "note": "n"}) + "\n")
+            out = generate.generate(root)
+            self.assertIn("[A study](https://example.org/x)", out["topics/planning.md"])

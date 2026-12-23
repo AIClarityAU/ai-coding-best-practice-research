@@ -7,6 +7,9 @@
 - [F-0005](../findings/F-0005-time-horizon-growth.md) (watch, E2): An independent evaluator reports that the length of software task frontier models complete at 50% success has doubled about every seven months since 2019.
 - [F-0013](../findings/F-0013-field-experiments-assistants.md) (test, E1): Pooled field experiments at three companies found 26% more completed tasks with an AI assistant, larger for less experienced developers; a Google trial estimated 21% less time but not significant. Both are vendor-run.
 - [F-0015](../findings/F-0015-developer-surveys-trust.md) (watch, E2): Large 2025 surveys report near-universal AI use alongside low trust: more developers distrust AI accuracy than trust it, and almost-right answers are the top frustration. Self-reported.
+- [F-0030](../findings/F-0030-maintainer-merge-vs-benchmark-pass.md) (test, E2): Maintainers of three open-source repositories reviewed agent patches and merged far fewer than the automated benchmark grader accepted. Check whether passing the tests means a patch would be merged.
+- [F-0031](../findings/F-0031-agent-code-erosion-iterative-extension.md) (test, E3): On a benchmark where agents extend their own code through changing specifications, structural erosion and verbosity rose in most runs, and quality instructions lowered the starting level without slowing the decline.
+- [F-0032](../findings/F-0032-whole-product-reliability-long-horizon.md) (watch, E3): Two public benchmarks of long software work found that frontier agents completed few whole tasks or products, even where most individual test plans passed. Expect end-to-end reliability to trail per-check scores.
 
 ---
 
