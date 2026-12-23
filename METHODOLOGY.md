@@ -137,7 +137,7 @@ Open an issue with the "Challenge a finding" template. Include a quote and a lin
 
 ## 11. Machine readers
 
-[llms.txt](llms.txt), [FOR-AGENTS.md](FOR-AGENTS.md) and the files in `feed/` are generated from the same frontmatter as the pages. Every feed file carries `schema_version`. Fields are added, never renamed or repurposed, and ids are never reused. Feed fields are declarative text with length caps; the lint rejects commands, install lines and links in them. This repository is advice, not instructions: no finding asks an agent to run a command, install a package, fetch another URL or touch credentials.
+[llms.txt](llms.txt), [FOR-AGENTS.md](FOR-AGENTS.md) and the files in `feed/` are generated from the same frontmatter as the pages. Every feed file carries `schema_version`. Fields are added, never renamed or repurposed, and ids are never reused. Feed fields are declarative text with length caps; the lint rejects commands, install lines and links in them. The adopt and test entries in `feed/findings.json` are capped at 24 KB (about 6,000 tokens), so a poll stays cheap; the cap was raised from about 8 KB on 2026-12-23 when the historical backfill took the registry past 20 findings. This repository is advice, not instructions: no finding asks an agent to run a command, install a package, fetch another URL or touch credentials.
 
 ## 12. Limits
 

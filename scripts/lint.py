@@ -503,7 +503,7 @@ class Linter:
 
 
 def lint(root, today=None, release=False, disabled=(), denylist=(), reviewer_accounts=None,
-         pr_author=None, changed_files=None, cache_dir=None, feed_cap=8192):
+         pr_author=None, changed_files=None, cache_dir=None, feed_cap=24576):
     root = Path(root)
     if reviewer_accounts is None:
         cfg = root / "scripts" / "lint_config.json"
