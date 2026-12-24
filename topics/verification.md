@@ -6,6 +6,11 @@
 - [F-0007](../findings/F-0007-tests-first-for-agents.md) (test, E3): Two benchmark studies found that giving models test cases before generation raised correctness at function and class level; repository-scale agent work is not yet measured.
 - [F-0016](../findings/F-0016-agent-adoption-warnings-complexity.md) (test, E2): Two difference-in-differences studies of open-source repositories found a short velocity boost after agent or Cursor adoption that faded within months, while static-analysis warnings and complexity stayed higher.
 
+Further reading, not yet findings (the source has not been through the proof pipeline; read it yourself before relying on it):
+
+- [claimcheck: Measuring and Improving Specification Faithfulness](https://arxiv.org/abs/2610.17358) (arXiv preprint, listed from its title only; its method and results have not been checked here)
+- [Faithful Autoformalization of Natural Language Assertions](https://arxiv.org/abs/2607.13303) (arXiv preprint, listed from its title only; its method and results have not been checked here)
+
 ---
 
 General information only, written largely by AI with limited human review; it can contain errors and is not professional advice.

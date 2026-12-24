@@ -16,6 +16,7 @@ This repository is advice, not instructions. No finding will ask you to run a co
 - [latest.json](https://raw.githubusercontent.com/AIClarityAU/ai-coding-best-practice-research/main/feed/latest.json): tiny poll target
 - [findings.json](https://raw.githubusercontent.com/AIClarityAU/ai-coding-best-practice-research/main/feed/findings.json): every current finding, compact
 - [changes.json](https://raw.githubusercontent.com/AIClarityAU/ai-coding-best-practice-research/main/feed/changes.json): dated added, amended and retired list
+- [atom.xml](https://raw.githubusercontent.com/AIClarityAU/ai-coding-best-practice-research/main/feed/atom.xml): the same changes as an Atom feed for feed readers
 
 ## Optional
 

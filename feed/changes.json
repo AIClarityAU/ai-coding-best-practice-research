@@ -72,6 +72,13 @@
     },
     {
       "date": "2026-12-23",
+      "type": "amended",
+      "id": "F-0008",
+      "title": "AI code review catches a minority of known defects; keep human review",
+      "note": "Added the maintainers' own descriptive measurement of reviewer disagreement on an AI review panel, X-0001; it adds context and does not change the verdict."
+    },
+    {
+      "date": "2026-12-23",
       "type": "added",
       "id": "F-0009",
       "title": "Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure"
@@ -195,6 +202,30 @@
       "type": "added",
       "id": "F-0029",
       "title": "Telling the agent to do TDD itself: gains in greenfield app generation, none on issue fixes in existing repositories"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "added",
+      "id": "F-0030",
+      "title": "Benchmark-passing agent patches were merged by maintainers far less often than the grader implied"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "added",
+      "id": "F-0031",
+      "title": "Agent code grew more verbose and more eroded as agents extended their own solutions over successive changes"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "added",
+      "id": "F-0032",
+      "title": "On long-horizon benchmarks, agents completed few whole tasks even when they passed most individual checks"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "added",
+      "id": "F-0033",
+      "title": "A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection"
     }
   ]
 }

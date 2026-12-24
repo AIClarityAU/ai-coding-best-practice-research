@@ -3,6 +3,7 @@
 # Topic: orchestration
 
 - [F-0004](../findings/F-0004-multi-agent-failure-modes.md) (watch, E3): A public taxonomy of multi-agent failures, built from annotated traces, groups them into system design, inter-agent misalignment and task verification; the authors say gains on benchmarks are often minimal.
+- [F-0033](../findings/F-0033-self-improving-agent-no-isolated-measure.md) (watch, E1): The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository retired automatic post-task reflection. No source here measures self-evolution itself.
 
 ---
 

@@ -3,7 +3,7 @@
 
 Reads finding frontmatter, sources, experiments, the run log and the
 vocabulary. Writes: README.md, llms.txt, FOR-AGENTS.md, RETIRED.md, topics/*.md,
-feed/{latest,findings,changes}.json and the generated banner block at the top of
+feed/{latest,findings,changes}.json, feed/atom.xml and the generated banner block at the top of
 every finding page. Nothing generated is ever edited by hand; lint fails when a
 generated file differs from what this script would write.
 
@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import re
 import sys
+from xml.sax.saxutils import escape as xesc
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -55,6 +56,12 @@ def _date_add(d, days):
     return (dt.date.fromisoformat(d) + dt.timedelta(days=days)).isoformat()
 
 
+def _read_jsonl(path):
+    if not path.exists():
+        return []
+    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
 class Model:
     def __init__(self, root):
         self.repo = load_repo(root)
@@ -67,6 +74,8 @@ class Model:
         self.open_exps = [e for e in self.exps if e["fm"].get("status") in OPEN_TEST]
         self.last_run = max((d for d, _, _ in r["runlog"]), default=None)
         self.topics = [t for t in fm_list(r["vocab"].get("topics")) if isinstance(t, str)]
+        self.briefs = sorted((b for b in r["briefs"] if not b["error"]), key=lambda b: b["name"])
+        self.pointers = _read_jsonl(Path(root) / "sources" / "pointers.jsonl")
 
     def tests_for(self, fid):
         return [e for e in self.open_exps if e["fm"].get("finding") == fid]
@@ -178,6 +187,34 @@ def latest_json(m, changes):
     }
 
 
+def atom_xml(m, changes):
+    ents = sorted(changes["changes"], key=lambda e: (e["date"], e["id"]), reverse=True)[:50]
+    upd = (ents[0]["date"] if ents else "1970-01-01") + "T00:00:00Z"
+    tag = f"tag:github.com,2026:{REPO_SLUG}"
+    L = ['<?xml version="1.0" encoding="utf-8"?>',
+         '<feed xmlns="http://www.w3.org/2005/Atom">',
+         "  <title>AI coding best practice research: changes</title>",
+         f"  <subtitle>{xesc(DESCRIPTION)}</subtitle>",
+         f'  <link href="{BLOB_BASE}/README.md"/>',
+         f'  <link rel="self" href="{RAW_BASE}/feed/atom.xml"/>',
+         f"  <id>{tag}:feed</id>",
+         f"  <updated>{upd}</updated>",
+         "  <author><name>The maintainers</name></author>"]
+    paths = {f["fm"]["id"]: f["path"] for f in m.findings}
+    for e in ents:
+        note = e.get("note") or e.get("reason") or ""
+        L += ["  <entry>",
+              f"    <title>{xesc(e['id'] + ' ' + e['type'] + ': ' + str(e.get('title')))}</title>",
+              f'    <link href="{BLOB_BASE}/{paths.get(e["id"], "")}"/>',
+              f"    <id>{tag}:{e['id']}:{e['type']}:{e['date']}</id>",
+              f"    <updated>{e['date']}T00:00:00Z</updated>"]
+        if note:
+            L.append(f"    <summary>{xesc(str(note))}</summary>")
+        L.append("  </entry>")
+    L += ["</feed>", ""]
+    return "\n".join(L)
+
+
 def quadrant(m):
     pts = []
     for f in m.current:
@@ -194,6 +231,24 @@ def quadrant(m):
             "    y-axis Lower practical value --> Higher practical value", *pts, "```", ""]
 
 
+def this_week(m):
+    """Up to five lines from the latest brief: verdict, finding and takeaway."""
+    if not m.briefs:
+        return []
+    b = m.briefs[-1]
+    byid = {f["fm"]["id"]: f for f in m.current}
+    lines = []
+    for fid in fm_list(b["fm"].get("findings"))[:5]:
+        f = byid.get(fid)
+        if f:
+            lines.append(f"- {f['fm'].get('verdict')}: {link(f)} {f['fm'].get('takeaway')}")
+    if not lines:
+        return []
+    stem = b["name"][:-3] if b["name"].endswith(".md") else b["name"]
+    return [f"## This week", "", f"From the [brief for {stem}]({b['path']}), dated {b['fm'].get('date')}:", "",
+            *lines, ""]
+
+
 def readme(m):
     L = [GEN_NOTE, "",
          "# AI coding best practice research: weekly evidence-ranked review of AI coding agents", "",
@@ -201,6 +256,7 @@ def readme(m):
          f"Updated weekly. Last run: {m.last_run or 'none yet'}. "
          "Read [METHODOLOGY.md](METHODOLOGY.md) for how findings are ranked. "
          "Agents: see [FOR-AGENTS.md](FOR-AGENTS.md) and [llms.txt](llms.txt).", "",
+         *this_week(m),
          "## Current findings", ""]
     if not m.current:
         L += ["No findings are published yet. The baseline review is in preparation.", ""]
@@ -269,6 +325,11 @@ def topic_md(m, topic):
     for f in cur:
         L.append(f"- {link(f, '../')} ({f['fm'].get('verdict')}, {f['fm'].get('evidence_level')}): "
                  f"{f['fm'].get('takeaway')}")
+    pts = [p for p in m.pointers if p.get("topic") == topic]
+    if pts:
+        L += ["", "Further reading, not yet findings (the source has not been through the proof pipeline; "
+              "read it yourself before relying on it):", ""]
+        L += [f"- [{p['title']}]({p['url']}) ({p['note']})" for p in pts]
     if ret:
         L += ["", "Retired:"] + [f"- {link(f, '../')}: {f['fm'].get('title')}" for f in ret]
     L += ["", "---", "", notice("../"), ""]
@@ -291,7 +352,8 @@ def llms_txt(m):
         "## Feeds", "",
         f"- [latest.json]({RAW_BASE}/feed/latest.json): tiny poll target",
         f"- [findings.json]({RAW_BASE}/feed/findings.json): every current finding, compact",
-        f"- [changes.json]({RAW_BASE}/feed/changes.json): dated added, amended and retired list", "",
+        f"- [changes.json]({RAW_BASE}/feed/changes.json): dated added, amended and retired list",
+        f"- [atom.xml]({RAW_BASE}/feed/atom.xml): the same changes as an Atom feed for feed readers", "",
         "## Optional", "",
         f"- [RETIRED.md]({b}/RETIRED.md): retired findings and why",
         f"- [DISCLAIMER.md]({b}/DISCLAIMER.md): full disclaimer", "",
@@ -397,6 +459,7 @@ def generate(root):
     out["feed/changes.json"] = _dump(ch)
     out["feed/findings.json"] = _dump(findings_json(m))
     out["feed/latest.json"] = _dump(latest_json(m, ch))
+    out["feed/atom.xml"] = atom_xml(m, ch)
     out["README.md"] = readme(m)
     out["RETIRED.md"] = retired_md(m)
     out["llms.txt"] = llms_txt(m)

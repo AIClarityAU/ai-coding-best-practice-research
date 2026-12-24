@@ -6,4 +6,11 @@ authors:
   - name: "AIClarityAU"
 repository-code: "https://github.com/AIClarityAU/ai-coding-best-practice-research"
 license: CC-BY-4.0
+url: "https://github.com/AIClarityAU/ai-coding-best-practice-research"
+keywords:
+  - AI coding agents
+  - evidence review
+  - software engineering
+  - spec-driven development
+  - code review
 abstract: "Evidence-ranked weekly review of AI coding agents and agentic software development, with sources, quotes and retirement trail."

@@ -36,6 +36,7 @@ reversible: true
 </details>
 
 <!-- BEGIN GENERATED BANNERS -->
+> **Test in progress**, result expected about 2027-06-30. See [X-0002](../experiments/X-0002-proportional-spec-ceremony-planned.md).
 <!-- END GENERATED BANNERS -->
 # Spec-driven development: no rigorous comparison yet; the available evidence is mixed
 

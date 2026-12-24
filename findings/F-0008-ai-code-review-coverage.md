@@ -30,6 +30,8 @@ applies_when: "A team is considering AI code review as a replacement for, or add
 not_when: "AI review is already run alongside human review with its hit rate measured."
 prerequisites: [a record of issues found in human review]
 effort: small
+amendments:
+  - "2026-12-23: Added the maintainers' own descriptive measurement of reviewer disagreement on an AI review panel, X-0001; it adds context and does not change the verdict."
 reversible: true
 ```
 

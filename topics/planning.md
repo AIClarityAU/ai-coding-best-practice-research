@@ -4,6 +4,10 @@
 
 - [F-0028](../findings/F-0028-clarify-underspecified-tasks.md) (test, E3): On an underspecified variant of SWE-bench, letting models ask questions gave up to 74% more performance, though models struggled to spot underspecified tasks; another benchmark found implicit requirements the main bottleneck.
 
+Further reading, not yet findings (the source has not been through the proof pipeline; read it yourself before relying on it):
+
+- [A Gated Spec-Driven Workflow: An Audit-Trail Study of Coding-Agent Work](https://arxiv.org/abs/2611.05094) (arXiv preprint, listed from its title only; its method and results have not been checked here)
+
 ---
 
 General information only, written largely by AI with limited human review; it can contain errors and is not professional advice.
