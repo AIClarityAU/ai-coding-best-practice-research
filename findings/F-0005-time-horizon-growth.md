@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0005
 title: "The length of task agents can finish is growing; re-check task sizing periodically"
 takeaway: "An independent evaluator reports that the length of software task frontier models complete at 50% success has doubled about every seven months since 2019."
@@ -18,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: false
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: []
 retired_reason:
@@ -28,7 +31,10 @@ not_when: "Tasks are already sized from the team's own measured success rates."
 prerequisites: []
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # The length of task agents can finish is growing; re-check task sizing periodically

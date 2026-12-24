@@ -86,7 +86,7 @@ CASES = {
     "adopt_below_ladder": case("LADDER-ADOPT", lambda r: (sub(r, F1, "controlled: true", "controlled: false"), sub(r, F1, "public_harness: false", "public_harness: true"), sub(r, F1, "evidence_level: E4", "evidence_level: E3"))),
     "typed_level_not_computed": case("LADDER-COMPUTED", lambda r: sub(r, F1, "evidence_level: E4", "evidence_level: E5")),
     "missing_ladder_field": case("LADDER-FIELDS", lambda r: sub(r, F1, "controlled: true\n", "")),
-    "three_articles_one_study": case("INDEP-COUNT", lambda r: (append(r, SOURCES, json.dumps({"id": "S-0004", "url": "https://example.org/article-on-a", "archive_url": "https://web.archive.org/web/20270104000000/https://example.org/article-on-a", "content_hash": "sha256:" + "a" * 64, "fetched": "2027-01-04", "type": "blog", "independence": "independent", "origin_study": "study-a", "published": "2026-12-02", "version": None}) + "\n"), sub(r, F1, "sources: [S-0001, S-0003]", "sources: [S-0001, S-0003, S-0004]"), sub(r, F1, "independent_sources: 1", "independent_sources: 2"))),
+    "three_articles_one_study": case("INDEP-COUNT", lambda r: (append(r, SOURCES, json.dumps({"id": "S-0004", "url": "https://example.org/article-on-a", "archive_url": "https://web.archive.org/web/20270104000000/https://example.org/article-on-a", "content_hash": "sha256:" + "a" * 64, "fetched": "2027-01-04", "type": "blog", "independence": "independent", "origin_study": "study-a", "published": "2026-12-02", "version": None, "author_org": "Example News"}) + "\n"), sub(r, F1, "sources: [S-0001, S-0003]", "sources: [S-0001, S-0003, S-0004]"), sub(r, F1, "independent_sources: 1", "independent_sources: 2"))),
     "missing_applicability_field": case("APPLIC-MISSING", lambda r: sub(r, F1, 'applies_when: "The team has no written plan step before an agent starts coding."\n', "")),
     "decision_point_outside_vocabulary": case("APPLIC-DP", lambda r: sub(r, F1, "decision_points: [project-start, major-refactor]", "decision_points: [project-start, whenever]")),  # pii-ok: test fixture id or public repo slug, not a secret
     "claim_without_locator": case("CLAIM-FIELDS", lambda r: sub(r, CLAIMS, '"locator": "Section 4, Table 2", ', "")),
@@ -125,6 +125,9 @@ CASES = {
     "disclaimer_section_removed": case("DISC-MISSING", lambda r: sub(r, "DISCLAIMER.md", "**No warranty.**", "**Warranty.**")),
     "unfilled_placeholder_at_release": case("DISC-PLACEHOLDER", lambda r: None, release=True),
     "error_retirement_not_in_corrections": case("CORR-MISSING", lambda r: sub(r, F2, "retired_on: 2027-01-04\n", "retired_on: 2027-01-04\nretired_for_error: true\n")),  # pii-ok: test fixture id or public repo slug, not a secret
+    "metadata_as_bare_frontmatter": case("FM-RENDERED", lambda r: (sub(r, F1, generate.FM_OPEN, "---\n"), sub(r, F1, generate.FM_CLOSE, "\n---\n"))),
+    "vendor_source_not_labelled_vendor_run": case("VENDOR-RUN", lambda r: sub(r, SOURCES, '"independence": "vendor-run"', '"independence": "independent"'), extra=["INDEP-COUNT"]),  # pii-ok: test fixture id or public repo slug, not a secret
+    "tools_finding_names_no_vendor": case("VENDOR-RUN", lambda r: sub(r, F2, "topic: context", "topic: tools")),
     "malformed_run_log_line": case("RUNLOG-FORMAT", lambda r: append(r, "log/run-log.md", "- garbage entry\n")),
 }
 
@@ -169,6 +172,16 @@ class GoodRepo(unittest.TestCase):
             root = make_repo(t)
             warns = [i for i in run_lint(root) if i[0] == "warning"]
             self.assertTrue(any(w[1] == "DISC-PLACEHOLDER" for w in warns))
+
+    def test_no_source_type_requires_peer_review(self):
+        """A blog or vendor report with a disclosed method is accepted; type never gates the level."""
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            for typ in ("blog", "survey", "harness-results", "vendor-report"):
+                p = root / SOURCES
+                p.write_text(p.read_text().replace('"type": "paper"', f'"type": "{typ}"', 1))
+                self.assertEqual(errors(run_lint(root)), set(), typ)
+                p.write_text(p.read_text().replace(f'"type": "{typ}"', '"type": "paper"', 1))
 
     def test_repo_itself_is_clean(self):
         self.assertEqual(errors(L.lint(ROOT, today=TODAY)), set())

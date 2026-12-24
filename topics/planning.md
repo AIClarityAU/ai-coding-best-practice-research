@@ -2,8 +2,7 @@
 
 # Topic: planning
 
-No findings in this topic yet.
-
+- [F-0028](../findings/F-0028-clarify-underspecified-tasks.md) (test, E3): On an underspecified variant of SWE-bench, letting models ask questions gave up to 74% more performance, though models struggled to spot underspecified tasks; another benchmark found implicit requirements the main bottleneck.
 
 ---
 

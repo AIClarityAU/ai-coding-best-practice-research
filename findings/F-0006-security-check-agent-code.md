@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0006
 title: "Check agent-generated code for security separately from functional tests"
 takeaway: "Three independent studies found that agent-generated code that passes functional checks is often insecure, and one found security hints in the prompt did not fix it; add a separate security check."
@@ -18,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: true
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: []
 retired_reason:
@@ -28,7 +31,10 @@ not_when: "Throwaway prototypes that never handle real users or data."
 prerequisites: [a security scanner or a security review step]
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Check agent-generated code for security separately from functional tests

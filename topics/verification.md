@@ -4,6 +4,7 @@
 
 - [F-0006](../findings/F-0006-security-check-agent-code.md) (adopt, E3): Three independent studies found that agent-generated code that passes functional checks is often insecure, and one found security hints in the prompt did not fix it; add a separate security check.
 - [F-0007](../findings/F-0007-tests-first-for-agents.md) (test, E3): Two benchmark studies found that giving models test cases before generation raised correctness at function and class level; repository-scale agent work is not yet measured.
+- [F-0016](../findings/F-0016-agent-adoption-warnings-complexity.md) (test, E2): Two difference-in-differences studies of open-source repositories found a short velocity boost after agent or Cursor adoption that faded within months, while static-analysis warnings and complexity stayed higher.
 
 ---
 

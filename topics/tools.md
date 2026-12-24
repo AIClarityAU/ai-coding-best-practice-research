@@ -2,8 +2,9 @@
 
 # Topic: tools
 
-No findings in this topic yet.
-
+- [F-0009](../findings/F-0009-vendor-telemetry-merged-prs.md) (watch, E1): Four vendor-run analyses report more merged pull requests per engineer after agent or assistant adoption; none is randomised and merged PRs do not measure quality.
+- [F-0010](../findings/F-0010-agent-pr-merge-rates.md) (test, E2): Three mining studies of agent pull requests on GitHub found merge rates differ widely by agent and task: documentation and CI changes merge most, performance and bug fixes least, and each failed CI check lowers the odds.
+- [F-0011](../findings/F-0011-agent-code-post-merge.md) (watch, E2): Post-merge studies of agent pull requests found revert rates and later modification vary by agent, some agents doing better than humans, while projects that skip review on agent code carry more maintenance.
 
 ---
 

@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0002
 title: "Example: prompt the agent with the whole codebase"
 takeaway: "One blog post reported a benefit; a later study found a better method."
@@ -18,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: false
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: [F-0001]
 retired_reason: "Superseded by stronger evidence for a different method."
@@ -29,7 +32,10 @@ not_when: "Always."
 prerequisites: []
 effort: small
 reversible: true
----
+```
+
+</details>
+
 # Example: prompt the agent with the whole codebase
 
 The older technique was reported to help in one blog post [S-0002].

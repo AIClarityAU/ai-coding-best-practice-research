@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0002
 title: "Repository context files (AGENTS.md style): keep them to non-standard instructions"
 takeaway: "One study found repository context files did not generally raise agent task success and raised cost; instructions in them were followed, repository overviews did not help."
@@ -18,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: false
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: []
 retired_reason:
@@ -28,7 +31,10 @@ not_when: "The context file only lists non-standard conventions or commands the 
 prerequisites: [a set of past tasks to replay with and without the file]
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # Repository context files (AGENTS.md style): keep them to non-standard instructions

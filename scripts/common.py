@@ -120,10 +120,49 @@ def parse_yaml(text):
     return val
 
 
+# Page metadata lives in a collapsed block at the top of the file, so GitHub shows
+# one "Metadata" line instead of rendering YAML frontmatter as a large table.
+# The YAML inside is the same map the frontmatter used to hold.
+FM_OPEN = "<details><summary>Metadata</summary>\n\n```yaml\n"
+FM_CLOSE = "\n```\n\n</details>\n\n"
+
+
+def wrap_metadata(yaml_text):
+    """Render a YAML map as the collapsed metadata block."""
+    return FM_OPEN + yaml_text.strip("\n") + FM_CLOSE
+
+
+def metadata_style(text):
+    """'collapsed', 'frontmatter' (legacy, renders as a table on GitHub) or None."""
+    if text.startswith(FM_OPEN):
+        return "collapsed"
+    if text.startswith("---\n"):
+        return "frontmatter"
+    return None
+
+
+def metadata_end(text):
+    """Index just past the metadata block, or -1."""
+    if text.startswith(FM_OPEN):
+        end = text.find(FM_CLOSE, len(FM_OPEN) - 1)
+        return end + len(FM_CLOSE) if end >= 0 else -1
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        return end + 5 if end >= 0 else -1
+    return -1
+
+
 def split_frontmatter(text):
-    """Return (frontmatter dict, body str). Raises ValueError when absent/bad."""
+    """Return (metadata dict, body str). Accepts the collapsed block and, so the
+    lint can name the problem, legacy YAML frontmatter. Raises ValueError when
+    absent/bad."""
+    if text.startswith(FM_OPEN):
+        end = text.find(FM_CLOSE, len(FM_OPEN) - 1)
+        if end < 0:
+            raise ValueError("unterminated metadata block")
+        return parse_yaml(text[len(FM_OPEN):end]), text[end + len(FM_CLOSE):]
     if not text.startswith("---\n"):
-        raise ValueError("no frontmatter")
+        raise ValueError("no metadata block")
     end = text.find("\n---\n", 4)
     if end < 0:
         if text.endswith("\n---"):
@@ -160,7 +199,8 @@ def load_md_dir(root, sub, pattern):
     for p in sorted(d.glob(pattern)) if d.exists() else []:
         rel = p.relative_to(root).as_posix()
         text = p.read_text(encoding="utf-8")
-        item = {"path": rel, "name": p.name, "text": text, "fm": {}, "body": text, "error": None}
+        item = {"path": rel, "name": p.name, "text": text, "fm": {}, "body": text, "error": None,
+                "style": metadata_style(text)}
         try:
             item["fm"], item["body"] = split_frontmatter(text)
             if not isinstance(item["fm"], dict):

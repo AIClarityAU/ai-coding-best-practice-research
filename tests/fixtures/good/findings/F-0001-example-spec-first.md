@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0001
 title: "Example: write the spec before the code"
 takeaway: "A short written spec before coding lowered failed builds in one controlled study."
@@ -18,6 +20,7 @@ replicated: false
 controlled: true
 public_harness: false
 disclosed_methodology: true
+tool_vendors: [ExampleVendor]
 supersedes: [F-0002]
 superseded_by: []
 retired_reason:
@@ -30,7 +33,10 @@ effort: small
 reversible: true
 amendments:
   - "2027-01-11: added a vendor post S-0003 on the same technique"
----
+```
+
+</details>
+
 # Example: write the spec before the code
 
 **Verdict: adopt.** Writing a short spec before the agent codes lowered failed builds.

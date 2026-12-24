@@ -1,4 +1,6 @@
----
+<details><summary>Metadata</summary>
+
+```yaml
 id: F-0008
 title: "AI code review catches a minority of known defects; keep human review"
 takeaway: "Two benchmarks found AI review tools detect a minority of known or human-flagged defects, and a field study found their effect on code changes varies widely."
@@ -18,6 +20,7 @@ replicated: false
 controlled: false
 public_harness: true
 disclosed_methodology: true
+tool_vendors: []
 supersedes: []
 superseded_by: []
 retired_reason:
@@ -28,7 +31,10 @@ not_when: "AI review is already run alongside human review with its hit rate mea
 prerequisites: [a record of issues found in human review]
 effort: small
 reversible: true
----
+```
+
+</details>
+
 <!-- BEGIN GENERATED BANNERS -->
 <!-- END GENERATED BANNERS -->
 # AI code review catches a minority of known defects; keep human review
