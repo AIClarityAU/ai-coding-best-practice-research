@@ -123,7 +123,7 @@ CASES = {
     "relation_vocabulary_over_cap": case("VOCAB-RELCAP", lambda r: sub(r, "ontology/vocabulary.yml", "  - compared-with\n", "  - compared-with\n  - related-to\n")),
     "finding_ahead_of_vocabulary_version": case("VOCAB-VERSION", lambda r: sub(r, F1, "vocabulary_version: 1", "vocabulary_version: 2")),  # pii-ok: test fixture id or public repo slug, not a secret
     "disclaimer_section_removed": case("DISC-MISSING", lambda r: sub(r, "DISCLAIMER.md", "**No warranty.**", "**Warranty.**")),
-    "unfilled_placeholder_at_release": case("DISC-PLACEHOLDER", lambda r: None, release=True),
+    "unfilled_placeholder_at_release": case("DISC-PLACEHOLDER", lambda r: sub(r, "DISCLAIMER.md", "New South Wales", "[[FOUNDER: state]]"), release=True),
     "error_retirement_not_in_corrections": case("CORR-MISSING", lambda r: sub(r, F2, "retired_on: 2027-01-04\n", "retired_on: 2027-01-04\nretired_for_error: true\n")),  # pii-ok: test fixture id or public repo slug, not a secret
     "metadata_as_bare_frontmatter": case("FM-RENDERED", lambda r: (sub(r, F1, generate.FM_OPEN, "---\n"), sub(r, F1, generate.FM_CLOSE, "\n---\n"))),
     "vendor_source_not_labelled_vendor_run": case("VENDOR-RUN", lambda r: sub(r, SOURCES, '"independence": "vendor-run"', '"independence": "independent"'), extra=["INDEP-COUNT"]),  # pii-ok: test fixture id or public repo slug, not a secret
@@ -170,6 +170,7 @@ class GoodRepo(unittest.TestCase):
     def test_placeholder_is_a_warning_before_release(self):  # pii-ok: test fixture id or public repo slug, not a secret
         with tempfile.TemporaryDirectory() as t:
             root = make_repo(t)
+            sub(root, "DISCLAIMER.md", "New South Wales", "[[FOUNDER: state]]")
             warns = [i for i in run_lint(root) if i[0] == "warning"]
             self.assertTrue(any(w[1] == "DISC-PLACEHOLDER" for w in warns))
 
