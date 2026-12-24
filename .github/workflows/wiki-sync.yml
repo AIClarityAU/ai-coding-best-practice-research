@@ -1,0 +1,40 @@
+name: wiki-sync
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build Wiki tab pages
+        run: python3 scripts/wiki_sync.py --out "$RUNNER_TEMP/wiki-pages" --check
+      - name: Push pages to the Wiki tab
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SERVER: ${{ github.server_url }}
+        run: |
+          set -eu
+          wiki="$RUNNER_TEMP/wiki-repo"
+          if ! git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git" "$wiki" 2>/dev/null; then
+            echo "Wiki tab not initialised: save any first page at ${SERVER}/${REPO}/wiki, then re-run this workflow"
+            exit 0
+          fi
+          cd "$wiki"
+          find . -maxdepth 1 -name '*.md' -type f -delete
+          cp "$RUNNER_TEMP"/wiki-pages/*.md .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki tab already up to date"
+            exit 0
+          fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit --quiet -m "Sync from main ${GITHUB_SHA}"
+          git push --quiet origin HEAD
