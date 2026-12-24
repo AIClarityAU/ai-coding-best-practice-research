@@ -251,7 +251,7 @@ def this_week(m):
 
 def readme(m):
     L = [GEN_NOTE, "",
-         "# AI coding best practice research: weekly evidence-ranked review of AI coding agents", "",
+         "# AI coding best practice research: weekly evidence-ranked review of AI coding methodologies", "",
          f"> {DESCRIPTION}", "",
          f"Updated weekly. Last run: {m.last_run or 'none yet'}. "
          "Read [METHODOLOGY.md](METHODOLOGY.md) for how findings are ranked. "
