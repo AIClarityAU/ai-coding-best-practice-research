@@ -215,20 +215,26 @@ def atom_xml(m, changes):
     return "\n".join(L)
 
 
-def quadrant(m):
-    pts = []
-    for f in m.current:
-        fm = f["fm"]
-        lv, pv = level_index(fm.get("evidence_level")), fm.get("practical_value")
-        if lv < 0 or not isinstance(pv, int):
-            continue
-        pts.append(f"    {fm['id']}: [{round(min(max(lv / 5, 0.05), 0.95), 2)}, "
-                   f"{round(min(max((pv - 1) / 4, 0.05), 0.95), 2)}]")
-    if not pts:
-        return []
-    return ["```mermaid", "quadrantChart", "    title Evidence strength against practical value",
-            "    x-axis Weaker evidence --> Stronger evidence",
-            "    y-axis Lower practical value --> Higher practical value", *pts, "```", ""]
+# Quadrant split: the midpoint of the old chart axes. Strong evidence is the top three rungs of the
+# evidence ladder in METHODOLOGY.md (E3 to E5); high practical value is 3 or more on the 1-5 scale.
+STRONG_FROM = 3
+HIGH_FROM = 3
+# (strong evidence, high value, heading, plain-words meaning), most important first.
+QUADRANTS = [
+    (True, True, "Well supported and worth doing now",
+     "Strong evidence (a reproducible benchmark, a controlled study or a replication) and high practical value."),
+    (True, False, "Well supported, but of limited practical value",
+     "Strong evidence, but lower practical value for most projects."),
+    (False, True, "Promising, but the evidence is still weak",
+     "High practical value if it holds up, but the evidence is a case study, a vendor-run result or an anecdote."),
+    (False, False, "Weak evidence and low practical value",
+     "The least important group: weak evidence and lower practical value. Collapsed by default."),
+]
+
+
+def quadrant_of(fm):
+    lv, pv = level_index(fm.get("evidence_level")), fm.get("practical_value")
+    return (lv >= STRONG_FROM, isinstance(pv, int) and not isinstance(pv, bool) and pv >= HIGH_FROM)
 
 
 def this_week(m):
@@ -261,12 +267,12 @@ def readme(m):
     if not m.current:
         L += ["No findings are published yet. The baseline review is in preparation.", ""]
     else:
-        L += ["| ID | Verdict | Finding | Evidence | Direction | Last verified | Marker |",
-              "|---|---|---|---|---|---|---|"]
         vrank = {v: i for i, v in enumerate(VERDICTS)}
-        for f in sorted(m.current, key=lambda f: (vrank.get(f["fm"].get("verdict"), 9),
-                                                  -level_index(f["fm"].get("evidence_level")),
-                                                  f["fm"]["id"])):
+        ordered = sorted(m.current, key=lambda f: (vrank.get(f["fm"].get("verdict"), 9),
+                                                   -level_index(f["fm"].get("evidence_level")),
+                                                   f["fm"]["id"]))
+
+        def row(f):
             fm, marks = f["fm"], []
             if m.tests_for(fm["id"]):
                 marks.append("test in progress")
@@ -276,11 +282,19 @@ def readme(m):
                 marks.append("disputed")
             if vendor_run_sources(m, fm):
                 marks.append("vendor-run only" if fm.get("vendor_only") is True else "includes vendor-run")
-            L.append(f"| {link(f)} | {_cell(fm.get('verdict'))} | {_cell(fm.get('title'))} | "
-                     f"{_cell(fm.get('evidence_level'))} | {_cell(fm.get('direction'))} | "
-                     f"{_cell(fm.get('last_verified'))} | {', '.join(marks)} |")
-        L.append("")
-        L += quadrant(m)
+            return (f"| {link(f)} | {_cell(fm.get('verdict'))} | {_cell(fm.get('title'))} | "
+                    f"{_cell(fm.get('direction'))} | {_cell(fm.get('last_verified'))} | {', '.join(marks)} |")
+
+        for i, (strong, high, heading, meaning) in enumerate(QUADRANTS):
+            rows = [row(f) for f in ordered if quadrant_of(f["fm"]) == (strong, high)]
+            if not rows:
+                continue
+            table = ["| ID | Verdict | Finding | Direction | Last verified | Marker |",
+                     "|---|---|---|---|---|---|", *rows, ""]
+            if i == len(QUADRANTS) - 1:
+                L += [f"<details><summary>{heading} ({len(rows)})</summary>", "", meaning, "", *table, "</details>", ""]
+            else:
+                L += [f"### {heading}", "", meaning, "", *table]
     if m.open_exps:
         L += ["## Tests in progress", ""]
         for e in m.open_exps:
