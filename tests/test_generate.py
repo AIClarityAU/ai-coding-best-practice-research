@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_lint import ROOT, make_repo  # noqa: E402
+from test_lint import ROOT, make_repo, regen, sub  # noqa: E402
 import generate  # noqa: E402
 
 
@@ -137,6 +137,49 @@ class Promotion(unittest.TestCase):
             ids = [e.find("a:id", ns).text for e in entries]
             self.assertEqual(len(ids), len(set(ids)))
             self.assertTrue(all(e.find("a:link", ns).get("href").startswith("https://") for e in entries))
+
+    def test_same_day_changes_get_distinct_stable_atom_ids(self):
+        """Two same-type changes to one entry on one day differ; published ids never move."""
+        import xml.etree.ElementTree as ET
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        f1 = "findings/F-0001-example-spec-first.md"
+        first = '  - "2027-01-11: added a vendor post S-0003 on the same technique"\n'
+
+        def entries(root):
+            regen(root)
+            tree = ET.fromstring((root / "feed/atom.xml").read_text(encoding="utf-8"))
+            return [(e.find("a:id", ns).text, getattr(e.find("a:summary", ns), "text", None))
+                    for e in tree.findall("a:entry", ns)]
+
+        with tempfile.TemporaryDirectory() as t:
+            root = make_repo(t)
+            before = entries(root)
+            sub(root, f1, first, first + '  - "2027-01-11: second change"\n')
+            after = entries(root)
+            ids = [i for i, _ in after]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertTrue(set(before) <= set(after), "a published id changed")
+            (new_id, note), = set(after) - set(before)
+            self.assertEqual(note, "second change")
+            self.assertTrue(new_id.endswith(":F-0001:amended:2027-01-11:2"), new_id)
+            sub(root, f1, "second change\"\n", 'second change"\n  - "2027-01-12: later change"\n')
+            self.assertTrue(set(after) <= set(entries(root)), "a later day moved an id")
+
+    def test_open_test_wording_follows_experiment_status(self):
+        for status, words, other in (("planned", "planned", "in progress"),
+                                     ("running", "in progress", "planned")):
+            with self.subTest(status), tempfile.TemporaryDirectory() as t:
+                root = make_repo(t)
+                sub(root, "experiments/X-0001-example-spec-first.md", "status: running", f"status: {status}")
+                regen(root)
+                page = (root / "findings/F-0001-example-spec-first.md").read_text()
+                self.assertIn(f"**Test {words}**", page)
+                self.assertNotIn(f"**Test {other}**", page)
+                rows = [l for l in (root / "README.md").read_text().splitlines() if l.startswith("| [F-0001]")]
+                self.assertIn(f"test {words}", rows[0])
+                self.assertNotIn(f"test {other}", rows[0])
+                fj = json.loads((root / "feed/findings.json").read_text())["findings"][0]
+                self.assertEqual(fj["tests_in_progress"][0]["status"], status)
 
     def test_this_week_block_from_latest_brief(self):
         with tempfile.TemporaryDirectory() as t:

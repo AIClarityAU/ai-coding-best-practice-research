@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills" / "ai-coding-research-check"))
-from test_lint import make_repo  # noqa: E402
+from test_lint import make_repo, regen, sub  # noqa: E402
 import check  # noqa: E402
 
 
@@ -34,6 +34,15 @@ class Check(unittest.TestCase):
         self.assertIn("F-0001 adopt E4", out)
         self.assertIn("test in progress", out)
         self.assertIn("do not apply", out)
+
+    def test_wait_wording_follows_experiment_status(self):
+        x = "experiments/X-0001-example-spec-first.md"
+        self.assertIn("(test in progress, you may wait)", run(self.root, ["project-start"])[0])
+        sub(self.root, x, "status: running", "status: planned")
+        regen(self.root)
+        out, _ = run(self.root, ["project-start"])
+        self.assertIn("(test planned, you may wait)", out)
+        self.assertNotIn("in progress", out)
 
     def test_other_decision_point_prints_nothing(self):
         self.assertEqual(run(self.root, ["ci-setup"])[0], "")

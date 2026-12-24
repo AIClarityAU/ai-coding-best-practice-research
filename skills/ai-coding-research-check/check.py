@@ -63,7 +63,9 @@ def run(base, points, record_path, update_cursor, out=sys.stdout):
         if f.get("id") in known:
             continue
         link = f.get("url") if str(f.get("url", "")).startswith(PAGE_PREFIX) else ""
-        wait = " (test in progress, you may wait)" if f.get("tests_in_progress") else ""
+        tests = f.get("tests_in_progress") or []
+        words = "planned" if all(t.get("status") == "planned" for t in tests) else "in progress"
+        wait = f" (test {words}, you may wait)" if tests else ""
         lines.append(
             f"{clean(f.get('id'), 12)} {clean(f.get('verdict'), 8)} {clean(f.get('evidence_level'), 3)}"
             f"{wait}: {clean(f.get('takeaway'))} | applies when: {clean(f.get('applies_when'))} "
