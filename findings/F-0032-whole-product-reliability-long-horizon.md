@@ -43,7 +43,7 @@ reversible: true
 
 | Outcome | Baseline | Sample | Evidence |
 |---|---|---|---|
-| Under 30% of tasks solved (SWE-Marathon) [S-0069] | Reference solution per task [S-0069] | 20 tasks [S-0069] | E3 |
+| Under 30% of tasks solved (SWE-Marathon) [S-0069] | unknown | 20 tasks [S-0069] | E3 |
 | Fully working product in at most 65% of builds (ViBench 2.0) [S-0070] | Up to 98% of test plans passed [S-0070] | 17 products, 544 test plans [S-0070] | E3 |
 
 <details><summary>Claims and proof</summary>

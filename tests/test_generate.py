@@ -108,9 +108,6 @@ class Generator(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class Promotion(unittest.TestCase):
     def test_atom_feed_from_changes(self):
@@ -145,3 +142,7 @@ class Promotion(unittest.TestCase):
                 {"topic": "planning", "title": "A study", "url": "https://example.org/x", "note": "n"}) + "\n")
             out = generate.generate(root)
             self.assertIn("[A study](https://example.org/x)", out["topics/planning.md"])
+
+
+if __name__ == "__main__":
+    unittest.main()

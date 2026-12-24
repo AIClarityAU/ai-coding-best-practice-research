@@ -2,8 +2,8 @@
 
 ```yaml
 id: F-0033
-title: "A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection"
-takeaway: "The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository later retired automatic post-task reflection. No source here measures self-evolution itself."
+title: "A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection"
+takeaway: "The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository retired automatic post-task reflection. No source here measures self-evolution itself."
 topic: orchestration
 status: current
 verdict: watch
@@ -38,13 +38,13 @@ reversible: true
 <!-- BEGIN GENERATED BANNERS -->
 > **Vendor-run evidence only** (S-0071 by Ouroboros project authors (Razzhigaev et al.); S-0072 by Ouroboros project authors (Razzhigaev et al.); S-0073 by Ouroboros project authors (Razzhigaev et al.)). Every source was produced by the vendor of the tool assessed. No independent source confirms it, so it cannot rank above E1.
 <!-- END GENERATED BANNERS -->
-# A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection
+# A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection
 
-**Verdict: watch.** The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository later retired automatic post-task reflection. No source here measures self-evolution itself. [S-0071], [S-0072], [S-0073]
+**Verdict: watch.** The project's own paper reports benchmark scores with core evolution off. Its measured memory gain is on one benchmark, and its repository retired automatic post-task reflection. No source here measures self-evolution itself. [S-0071], [S-0072], [S-0073]
 
 | Outcome | Baseline | Sample | Evidence |
 |---|---|---|---|
-| 0.2301 with persistent memory, evolution off [S-0071] | 0.1960 in-context learning; 0.1855 Claude Code [S-0071] | CL-Bench, Sonnet 4.6, five rollouts [S-0071] | E1 |
+| 0.2301 with persistent memory, evolution off [S-0071] | 0.1960 in-context learning; 0.1855 Claude Code [S-0071] | CL-Bench, Sonnet 4.6 [S-0071] | E1 |
 
 <details><summary>Claims and proof</summary>
 
@@ -62,7 +62,7 @@ reversible: true
 
 <details><summary>Method, limits and confounders</summary>
 
-Every source here is the project's own paper or repository, so this is vendor-run evidence and no independent source confirms it. Four of the five scaffold-disclosure rows in the paper state that evolution was off, so those scores say nothing about whether self-evolution helps; the fifth row does not state a setting. The deployment counters are the authors' own. The repository sources show what the project changed; the stated reasons for the change are only what the commit message and the document say, and no measured effect of removing automatic reflection is reported. Dates for the commit and document are not shown on the fetched pages.
+Every source here is the project's own paper or repository, so this is vendor-run evidence and no independent source confirms it. The CL-Bench configuration states that evolution was off, so that score says nothing about whether self-evolution helps. The deployment counters are the authors' own. The repository sources show what the project changed; the stated reasons for the change are only what the commit message and the document say, and no measured effect of removing automatic reflection is reported. Dates for the commit and document are not shown on the fetched pages.
 
 </details>
 

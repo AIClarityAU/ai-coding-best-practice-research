@@ -8,7 +8,7 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>The maintainers</name></author>
   <entry>
-    <title>F-0033 added: A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection</title>
+    <title>F-0033 added: A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection</title>
     <link href="https://github.com/AIClarityAU/ai-coding-best-practice-research/blob/main/findings/F-0033-self-improving-agent-no-isolated-measure.md"/>
     <id>tag:github.com,2026:AIClarityAU/ai-coding-best-practice-research:F-0033:added:2026-12-23</id>
     <updated>2026-12-23T00:00:00Z</updated>

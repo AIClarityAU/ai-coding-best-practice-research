@@ -225,7 +225,7 @@
       "date": "2026-12-23",
       "type": "added",
       "id": "F-0033",
-      "title": "A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection"
+      "title": "A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection"
     }
   ]
 }

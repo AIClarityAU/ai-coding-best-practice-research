@@ -52,7 +52,7 @@ From the [brief for 2026-W52](briefs/2026-W52.md), dated 2026-12-23:
 | [F-0025](findings/F-0025-feature-driven-development-evidence.md) | watch | Feature-driven development with agents: no comparative study; one FDD-inspired design beat baselines on 15 apps | E2 | positive | 2026-12-23 |  |
 | [F-0026](findings/F-0026-plan-mode-cost.md) | watch | Plan mode: one benchmark found the same accuracy at about double the cost | E2 | null | 2026-12-23 |  |
 | [F-0009](findings/F-0009-vendor-telemetry-merged-prs.md) | watch | Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure | E1 | positive | 2026-12-23 | vendor-run only |
-| [F-0033](findings/F-0033-self-improving-agent-no-isolated-measure.md) | watch | A self-modifying agent harness reports benchmark scores with evolution off and later retired its automatic reflection | E1 | null | 2026-12-23 | vendor-run only |
+| [F-0033](findings/F-0033-self-improving-agent-no-isolated-measure.md) | watch | A self-modifying agent harness reports scores with evolution off and its repository retired automatic reflection | E1 | null | 2026-12-23 | vendor-run only |
 
 ```mermaid
 quadrantChart
