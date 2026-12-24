@@ -22,4 +22,4 @@
 
 **Licence.** Text is licensed CC BY 4.0 and code MIT. Those licences carry their own disclaimers, which apply in addition to this one.
 
-**Changes and governing law.** This disclaimer may change; the version in the default branch applies. It is governed by the laws of [[FOUNDER: governing-law state of Australia]], Australia. Publisher: [[FOUNDER: publishing entity legal name]].
+**Changes and governing law.** This disclaimer may change; the version in the default branch applies. It is governed by the laws of New South Wales, Australia. Publisher: AIClarity.
