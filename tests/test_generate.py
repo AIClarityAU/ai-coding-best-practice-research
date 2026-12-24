@@ -49,11 +49,25 @@ class Generator(unittest.TestCase):
             self.assertIn("**Retired** on 2027-01-04", f2)
             readme = (root / "README.md").read_text()
             self.assertIn("test in progress", readme)
-            self.assertIn("quadrantChart", readme)
+            self.assertNotIn("quadrantChart", readme)
+            self.assertNotIn("| Evidence |", readme)
+            self.assertIn("### Well supported and worth doing now", readme)
             self.assertIn("DISCLAIMER.md", readme)
             self.assertIn("F-0002", (root / "RETIRED.md").read_text())
             for name in ("llms.txt", "FOR-AGENTS.md"):
                 self.assertIn("DISCLAIMER.md", (root / name).read_text())
+
+    def test_front_page_groups_by_quadrant(self):
+        """Findings table is grouped by quadrant, most important first; the weakest group is collapsed."""
+        readme = (ROOT / "README.md").read_text()
+        heads = ["### Well supported and worth doing now", "### Well supported, but of limited practical value",
+                 "### Promising, but the evidence is still weak"]
+        pos = [readme.index(h) for h in heads if h in readme]
+        self.assertEqual(pos, sorted(pos))
+        self.assertRegex(readme, r"<details><summary>Weak evidence and low practical value[^<]*</summary>")
+        self.assertNotIn("### Weak evidence and low practical value", readme)
+        self.assertNotIn("quadrantChart", readme)
+        self.assertNotIn("| Evidence |", readme)
 
     def test_metadata_is_collapsed_not_frontmatter(self):
         """GitHub renders YAML frontmatter as a table; pages carry a collapsed block instead."""
