@@ -571,6 +571,7 @@
       "tests_in_progress": [
         {
           "id": "X-0002",
+          "status": "planned",
           "expected_completion": "2027-06-30"
         }
       ],

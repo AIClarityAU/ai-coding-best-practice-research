@@ -47,6 +47,8 @@ reversible: true
 |---|---|---|---|
 | 15-31% of human-flagged issues detected [S-0014] | Human reviewer comments | 8 frontier models, diff-only setting [S-0014] | E3 |
 
+The maintainers also took a descriptive measurement of how often the reviewers on an AI review panel in a private repository disagreed ([X-0001](../experiments/X-0001-ai-review-panel-disagreement.md)); it does not show that a panel beats a single reviewer.
+
 <details><summary>Claims and proof</summary>
 
 - On the diff-only configuration, 8 frontier models detected 15-31% of human-flagged issues [S-0014]. Quote (Abstract): "8 frontier models detect only 15-31% of human-flagged issues on the diff-only configuration"

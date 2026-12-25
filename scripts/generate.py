@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import Counter
 from xml.sax.saxutils import escape as xesc
 from pathlib import Path
 
@@ -81,6 +82,11 @@ class Model:
         return [e for e in self.open_exps if e["fm"].get("finding") == fid]
 
 
+def test_words(exps):
+    """Wording for open tests: planned only when none of them has started."""
+    return "test planned" if all(e["fm"].get("status") == "planned" for e in exps) else "test in progress"
+
+
 def link(f, prefix=""):
     return f"[{f['fm']['id']}]({prefix}{f['path']})"
 
@@ -94,7 +100,7 @@ def banners(m, f):
         out.append(f"> **Retired** on {fm.get('retired_on')}: {fm.get('retired_reason')} "
                    f"Superseded by: {succ_txt}.")
     for e in m.tests_for(fm["id"]):
-        out.append(f"> **Test in progress**, result expected about {e['fm'].get('expected_completion')}. "
+        out.append(f"> **{test_words([e]).capitalize()}**, result expected about {e['fm'].get('expected_completion')}. "
                    f"See [{e['fm'].get('id')}](../{e['path']}).")
     if (fm.get("status") != "retired" and m.last_run and fm.get("review_by")
             and str(fm["review_by"]) < m.last_run):
@@ -146,7 +152,7 @@ def findings_json(m):
             "review_by": fm.get("review_by"),
             "vendor_run": bool(vendor_run_sources(m, fm)),
             "vendor_only": fm.get("vendor_only") is True,
-            "tests_in_progress": [{"id": e["fm"].get("id"),
+            "tests_in_progress": [{"id": e["fm"].get("id"), "status": e["fm"].get("status"),
                                    "expected_completion": e["fm"].get("expected_completion")}
                                   for e in m.tests_for(fm["id"])],
             "url": f"{BLOB_BASE}/{f['path']}",
@@ -187,10 +193,22 @@ def latest_json(m, changes):
     }
 
 
+def atom_entry_ids(tag, changes):
+    """(change, Atom id) pairs, oldest first. A repeat of the same entry, type and day gets
+    ":2", ":3" in the order recorded, so ids already published never move."""
+    seen, out = Counter(), []
+    for e in changes["changes"]:
+        eid = f"{tag}:{e['id']}:{e['type']}:{e['date']}"
+        seen[eid] += 1
+        out.append((e, eid if seen[eid] == 1 else f"{eid}:{seen[eid]}"))
+    return out
+
+
 def atom_xml(m, changes):
-    ents = sorted(changes["changes"], key=lambda e: (e["date"], e["id"]), reverse=True)[:50]
-    upd = (ents[0]["date"] if ents else "1970-01-01") + "T00:00:00Z"
     tag = f"tag:github.com,2026:{REPO_SLUG}"
+    pairs = sorted(atom_entry_ids(tag, changes), key=lambda p: (p[0]["date"], p[0]["id"]), reverse=True)[:50]
+    ents = [e for e, _ in pairs]
+    upd = (ents[0]["date"] if ents else "1970-01-01") + "T00:00:00Z"
     L = ['<?xml version="1.0" encoding="utf-8"?>',
          '<feed xmlns="http://www.w3.org/2005/Atom">',
          "  <title>AI coding best practice research: changes</title>",
@@ -201,12 +219,12 @@ def atom_xml(m, changes):
          f"  <updated>{upd}</updated>",
          "  <author><name>The maintainers</name></author>"]
     paths = {f["fm"]["id"]: f["path"] for f in m.findings}
-    for e in ents:
+    for e, eid in pairs:
         note = e.get("note") or e.get("reason") or ""
         L += ["  <entry>",
               f"    <title>{xesc(e['id'] + ' ' + e['type'] + ': ' + str(e.get('title')))}</title>",
               f'    <link href="{BLOB_BASE}/{paths.get(e["id"], "")}"/>',
-              f"    <id>{tag}:{e['id']}:{e['type']}:{e['date']}</id>",
+              f"    <id>{eid}</id>",
               f"    <updated>{e['date']}T00:00:00Z</updated>"]
         if note:
             L.append(f"    <summary>{xesc(str(note))}</summary>")
@@ -274,8 +292,9 @@ def readme(m):
 
         def row(f):
             fm, marks = f["fm"], []
-            if m.tests_for(fm["id"]):
-                marks.append("test in progress")
+            tests = m.tests_for(fm["id"])
+            if tests:
+                marks.append(test_words(tests))
             if m.last_run and fm.get("review_by") and str(fm["review_by"]) < m.last_run:
                 marks.append("not re-checked")
             if fm.get("disputed") is True:

@@ -64,7 +64,7 @@ High practical value if it holds up, but the evidence is a case study, a vendor-
 | [F-0014](findings/F-0014-ai-assistance-skill-formation.md) | test | AI assistance while learning a new library lowered later quiz scores without saving significant time | negative | 2026-12-23 | vendor-run only |
 | [F-0011](findings/F-0011-agent-code-post-merge.md) | watch | After merge, agent code is not uniformly worse than human code; outcomes vary by agent and by review | null | 2026-12-23 |  |
 | [F-0022](findings/F-0022-agentic-search-vs-retrieval.md) | watch | Agentic search is not automatically better than plain retrieval for code questions | negative | 2026-12-23 |  |
-| [F-0024](findings/F-0024-spec-driven-development-evidence.md) | watch | Spec-driven development: no rigorous comparison yet; the available evidence is mixed | null | 2026-12-23 | test in progress |
+| [F-0024](findings/F-0024-spec-driven-development-evidence.md) | watch | Spec-driven development: no rigorous comparison yet; the available evidence is mixed | null | 2026-12-23 | test planned |
 | [F-0026](findings/F-0026-plan-mode-cost.md) | watch | Plan mode: one benchmark found the same accuracy at about double the cost | null | 2026-12-23 |  |
 | [F-0009](findings/F-0009-vendor-telemetry-merged-prs.md) | watch | Vendor telemetry reports more merged pull requests after coding-agent adoption, with no quality measure | positive | 2026-12-23 | vendor-run only |
 
